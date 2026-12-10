@@ -151,11 +151,8 @@ ul.pts li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;heig
 .tags span{font:13px "Geist Mono",monospace;padding:3px 10px;background:var(--tint)}
 .agents{margin-top:clamp(28px,3.4vw,44px);padding-top:18px;background:var(--stitch) 0 0/100% 4px no-repeat}
 .agents h4[data-px]{--h:24px}
-.ag{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:2px 20px}
-.ag li{display:flex;align-items:center;gap:12px;font-size:15px;padding:7px 0}
-.ag svg{width:32px;height:32px;flex:none;fill:var(--ink)}
-.ag .core{font-weight:600}.ag .core svg{fill:var(--product)}
-.ag .self{font-weight:600}.ag .self svg{fill:var(--tool)}
+.ag{display:grid;grid-template-columns:repeat(12,auto);justify-content:space-between;gap:14px 8px;margin-top:18px}
+.ag svg{width:40px;height:40px}
 /* index */
 .row{background:repeating-linear-gradient(90deg,var(--soft) 0 4px,transparent 4px 8px) 0 0/100% 2px no-repeat}
 .row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,10.5em) 28px;gap:4px 16px;align-items:center;min-height:54px;padding:8px 6px}
@@ -210,6 +207,7 @@ footer{padding:8px 0 44px;font-size:14px;color:var(--mute)}
  .tlr .t{height:20px}.tlr .b{top:5px}
  .grid i .l{display:none}.grid i .s{display:inline}
  .grid i span{left:3px}
+ .ag{grid-template-columns:repeat(6,auto)}
  .dk{--s:min(56px,14vw);display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;row-gap:6px}
  .dk a:nth-child(5){margin-right:0}.dk a:nth-child(6){grid-column:1}
 }
@@ -246,8 +244,8 @@ footer{padding:8px 0 44px;font-size:14px;color:var(--mute)}
  <div><b data-px>1M+</b><span>yearly users of the BYU registration features I tested</span></div>
  <div><b data-px>1K+</b><span>monthly users of the BYU sites I built</span></div>
  <div><b data-px>16</b><span>highlighted projects of 27 built at DAVID</span></div>
- <div><b data-px>36</b><span>agents in DAVID Engine</span></div>
- <div><b data-px>1,758</b><span>of DAVID Engine’s 1,857 commits</span></div>
+ <div><b data-px>36</b><span>agents at v1.0 in DAVID Engine</span></div>
+ <div><b data-px>4,700+</b><span>automated tests in DAVID Engine</span></div>
 </div></section>
 
 <main class="wrap">
@@ -333,15 +331,15 @@ footer{padding:8px 0 44px;font-size:14px;color:var(--mute)}
 <script>
 {
 const P = [
- {id:'david-engine',cat:'product',lead:1,feat:1,file:'david-engine.md',name:'DAVID Engine',when:'Sep 30 – now',span:[['09-30','12-10']],who:'Lead developer · 1,758 of 1,857 commits',
+ {id:'david-engine',cat:'product',lead:1,feat:1,file:'david-engine.md',name:'DAVID Engine',when:'Sep 30 – now',span:[['09-30','12-10']],who:'Lead developer',
   hook:'DAVID’s AI revenue platform, rebuilt from an empty repo. 36 AI agents, live with real clients.',
   pitch:'DAVID’s AI revenue engine, rebuilt from an empty repo. One app holds the client workspace, the operator console and onboarding, and runs a team of AI agents for each client. Real accounts went live three days after the first commit.',
-  pts:['36 AI agents, including seven core channels: Lead Scout, outbound email, LinkedIn, outbound voice, an AI receptionist, a website sales concierge and account intelligence.','A shared follow-up engine: code picks who is due, Claude drafts, and code checks every number, link and promise before a human approves. Eight agents run on it.','Multi-tenant Supabase Postgres with row-level security, roles and invites, a model budget per workspace, Stripe billing, 18 scheduled jobs, and an MCP server so AI assistants can work inside a workspace.','15+ integrations, including ElevenLabs voice, Instantly, Unipile, Apollo, DataForSEO, Firecrawl, HubSpot, Slack, Google Calendar and SAM.gov.','4,700+ automated tests. An audit of the agents on Dec 2 found no high-severity issues, and all 87 smaller ones were fixed the next day.','Before this I co-developed RevEngine v1 (113 of 274 commits), getting its agents working end to end with real providers before client demos, then led the reset that became DAVID Engine.'],
+  pts:['36 AI agents at v1.0, from finding leads and outbound outreach to answering the phone and following up.','A shared follow-up engine: code picks who is due, Claude drafts, and code checks every number, link and promise before a human approves. Eight agents run on it.','Multi-tenant Supabase Postgres with row-level security, roles and invites, a model budget per workspace, Stripe billing, 18 scheduled jobs, and an MCP server so AI assistants can work inside a workspace.','15+ integrations, including ElevenLabs voice, Instantly, Unipile, Apollo, DataForSEO, Firecrawl, HubSpot, Slack, Google Calendar and SAM.gov.','4,700+ automated tests.','Before this I co-developed RevEngine v1 (113 of 274 commits), getting its agents working end to end with real providers before client demos, then led the reset that became DAVID Engine.'],
   tags:['Next.js','React','TypeScript','Tailwind','Supabase','Postgres','Vercel','Railway','Claude API','Gemini','ElevenLabs','MCP']},
  {id:'agent-lab',feat:1,file:'revenue-engine-agents.md',cat:'product',name:'Agent Lab',when:'Nov 2 – 11',span:[['11-02','11-11']],who:'Sole developer',
   hook:'Where I build and score each agent before it ships. Six agents went from here into DAVID Engine.',
   pitch:'A local lab where I build and measure each agent before it ships, with simulated callers, labelled scoring and model-cost comparisons.',
-  pts:['Six agents built here and ported into DAVID Engine: Deal Follow-up, Estimate Recovery, Review & Referral, Lead Qualification, Local Search Manager and Voice of Customer.','In a 20-caller simulation, a receptionist that asks qualifying questions got all 20 verdicts right (vs 18) and needed no call-backs (vs 9).','Showed Claude Sonnet at low effort matching Opus for about 40–50% of the cost.'],
+  pts:['Six agents built here and ported into DAVID Engine.','In a 20-caller simulation, a receptionist that asks qualifying questions got all 20 verdicts right (vs 18) and needed no call-backs (vs 9).','Showed Claude Sonnet at low effort matching Opus for about 40–50% of the cost.'],
   tags:['TypeScript','Node.js','Claude API','DataForSEO','ElevenLabs']},
  {id:'vertical-backbone',feat:1,file:'vertical-backbone.md',cat:'product',name:'Vertical Backbone',when:'Sep 3 – 24',span:[['09-03','09-24']],who:'Sole developer · 172 commits',
   hook:'A multi-tenant platform that answers, books and follows up every lead for local service businesses. 1,400+ tests.',
@@ -383,16 +381,16 @@ const P = [
   pitch:'Four working AI agents built in two days for an agency client’s video shoot.',
   pts:['An ops agent that triages Gmail and Calendar into Slack: 29 unattended overnight runs, no errors.','A voice-agent test harness comparing five LLMs over 56 runs; the final run passed 78 of 79 criteria.','An AI brand audit with 82 tests in CI, and a content-repurposing system whose claims allowlist blocks invented statistics.'],
   tags:['Python','JavaScript','Claude API','ElevenLabs','Google APIs','Slack API','Railway','Vercel','GitHub Actions']},
- {id:'truth',cat:'client',name:'Truth HVAC',when:'Jun 10 – Aug 10',span:[['06-10','08-10']],who:'Developer · 49 of 53 commits',link:['https://www.truthhvac.co','truthhvac.co'],
+ {id:'hvac-site',cat:'client',name:'HVAC company website',when:'Jun 10 – Aug 10',span:[['06-10','08-10']],who:'Developer · 49 of 53 commits',
   pitch:'An HVAC company site whose quote form hands each lead to an AI system that texts the homeowner within seconds.',
   pts:['40 service-by-city SEO pages with structured data, and a Claude blog autopilot that runs as a GitHub Action.','Lead capture with ad-click tracking and TCPA consent, wired into Foreman.','Removed unsupported proof claims, and fixed accessibility, security and social-card issues.'],
   tags:['Next.js','React','TypeScript','Tailwind','Claude API','GitHub Actions','Vercel']},
- {id:'jeffs',cat:'client',name:'Jeff’s Plumbing',when:'Aug 5 – Nov 6',span:[['08-05','11-06']],who:'Sole developer · 149 commits',link:['https://jeffsplumbing.com','jeffsplumbing.com'],
-  pitch:'Moved a Sacramento plumber off a slow WordPress site to a fast static site the next day, then rebuilt it to sell from Google Ads.',
-  pts:['Google Ads landing pages, and a serverless lead pipeline that keeps the ad-click data with every lead.','GA4, Tag Manager, Meta and Nextdoor tracking, plus Acorn Finance financing on the site.','Python QA scripts that check every page in headless Chrome.'],
+ {id:'plumber-ads',cat:'client',name:'Plumber website for Google Ads',when:'Aug 5 – Nov 6',span:[['08-05','11-06']],who:'Sole developer · 149 commits',
+  pitch:'Moved a plumber off a slow WordPress site to a fast static site the next day, then rebuilt it to sell from Google Ads.',
+  pts:['Google Ads landing pages, and a serverless lead pipeline that keeps the ad-click data with every lead.','GA4, Tag Manager, Meta and Nextdoor tracking, plus financing offers on the site.','Python QA scripts that check every page in headless Chrome.'],
   tags:['HTML/CSS','JavaScript','Python','Supabase','Vercel']},
- {id:'pipedrite',cat:'client',name:'Piped Rite Plumbing',when:'Aug 22 – now',span:[['08-22','12-10']],who:'Sole developer · 124 commits',link:['https://www.getpipedrite.com','getpipedrite.com'],
-  pitch:'A distinctive, accessible Astro site for a Texas plumber, where every claim traces back to the owner’s own words.',
+ {id:'plumber-astro',cat:'client',name:'Plumbing company website',when:'Aug 22 – now',span:[['08-22','12-10']],who:'Sole developer · 124 commits',
+  pitch:'A distinctive, accessible Astro site for a plumbing company, where every claim traces back to the owner’s own words.',
   pts:['Three redesigns from client calls, and the cut-over of the live domain on Dec 1.','Live Google reviews through the Places API, plus Housecall Pro booking.','axe-core accessibility, contrast and claim-source audits, with Node and Playwright tests.'],
   tags:['Astro','TypeScript','Vercel','Google APIs','Supabase','Playwright']},
 
@@ -405,9 +403,6 @@ const P = [
   pts:['Three parallel Claude calls with Zod-validated structured output, inside a 55-second serverless time limit.','Price anchors checked against the web, uncertain figures marked, and a quality gate on the AI’s output.','About 119 unit and Playwright tests running in GitHub Actions.'],
   tags:['Next.js','React','TypeScript','Tailwind','Claude API','Vitest','Playwright','GitHub Actions']},
 ];
-const AGENTS = {core:['Lead Scout','Outbound Email SDR','LinkedIn Outreach','Outbound Voice SDR','AI Receptionist','Website Sales Concierge','Account Intelligence'],
- self:['Competitor Intelligence','Buying Signal Scout','AI Search Visibility'],
- early:['Deal Follow-up','Estimate Recovery','Review & Referral','Renewal & Retention','Customer Win-back','Technical SEO Monitor','Search Rankings','Google Review Responder','Appointment Coordinator','Local Search Manager','Lead Qualification','Voice of Customer','Offer & Positioning','Customer Onboarding','Lifecycle Email','Expansion Scout','RFP Scout','PR & Podcast Booker','Creative Performance','Customer Proof','Social Content','Proposal Operations','Partner Development','Direct Mail','Buyer Journey Tester','Who-Buys Report']};
 const CAT = {product:'Products & platforms',tool:'AI agents & internal tools',client:'Client builds',side:'Side & school projects'};
 const KIND = {product:'Product',tool:'Agent or tool',client:'Client build',side:'Side project'};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -461,9 +456,8 @@ tl.innerHTML = `<div class="grid" aria-hidden="true">${grid}</div>` + rows.map(p
 const tagsHtml = p => `<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
 const ptsHtml = p => p.pts ? `<ul class="pts">${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : '';
 const linkHtml = p => p.link ? `<a class="live" href="${p.link[0]}" target="_blank" rel="noopener">${esc(p.link[1])} ↗</a>` : '';
-const agentsHtml = () => `<div class="agents"><h4 data-px>36 agents</h4>
- <div class="legend"><span><i class="sw c-product"></i>Core channels (7)</span><span><i class="sw c-tool"></i>Self-serve (3)</span><span><i class="sw" style="background:conic-gradient(var(--orange) 25%,var(--lime) 0 50%,var(--cyan) 0 75%,var(--yellow) 0)"></i>Early versions at 1.0 (26)</span></div>
- <ul class="ag">${AGENTS.core.map(a=>`<li class="core">${sprite(a)}${esc(a)}</li>`).join('')}${AGENTS.self.map(a=>`<li class="self">${sprite(a)}${esc(a)}</li>`).join('')}${AGENTS.early.map(a=>`<li>${sprite(a, 1)}${esc(a)}</li>`).join('')}</ul></div>`;
+const agentsHtml = () => `<div class="agents"><h4 data-px>36 agents at v1.0</h4>
+ <div class="ag" aria-hidden="true">${Array.from({length:36}, (_, i) => sprite('agent ' + i, 1)).join('')}</div></div>`;
 const icon = p => `<i class="ico c-${p.cat}">${sprite(p.name)}</i>`;
 const feat = P.filter(p => p.feat);
 $('start').innerHTML = feat.map((p, i) => `<li><a class="c-${p.cat}" href="#p-${p.id}" data-id="${p.id}"><b data-px aria-hidden="true">0${i + 1}</b><span><span class="nm">${icon(p)}${esc(p.name)}</span><span class="hk">${esc(p.hook)}</span></span><span class="rl">${esc(p.who)}</span><span class="x" aria-hidden="true">↓</span></a></li>`).join('');

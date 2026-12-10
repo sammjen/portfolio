@@ -19,8 +19,8 @@ const { chromium } = require('playwright');
     await p.evaluate(() => scrollTo(0,0));
     await p.click('.chip[data-t="Python"]');
     const f = await p.evaluate(() => ({ shown: document.querySelectorAll('.case:not([hidden]),.row:not([hidden])').length, off: document.querySelectorAll('.tlr.off').length, status: document.getElementById('status').textContent }));
-    await p.click(".tlr[data-id=\"pipedrite\"]"); await p.waitForTimeout(300);
-    const after = await p.evaluate(() => ({ open: document.getElementById('p-pipedrite').open, hash: location.hash }));
+    await p.click(".tlr[data-id=\"plumber-astro\"]"); await p.waitForTimeout(300);
+    const after = await p.evaluate(() => ({ open: document.getElementById('p-plumber-astro').open, hash: location.hash }));
     // no featured project uses Python, so the filter hides all five; a start-here click must bring its case back
     await p.click('.chip[data-t="Python"]');
     const hiddenCases = await p.evaluate(() => document.querySelectorAll('.case[hidden]').length);
