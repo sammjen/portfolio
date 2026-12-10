@@ -1,0 +1,11 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "description": "Sam Jenson's portfolio: one static page, no build step.",
+  "scripts": {
+    "check": "node check.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam Jenson</title>
+<meta name="description" content="Sam Jenson, AI Engineer Intern at DAVID AI: AI agents, platforms and client builds, March to December 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly and direct; real numbers only.
+   IDEA: pixels as my own lettering. Headlines are drawn in a 5x7 bitmap alphabet written for this page, and the name is built from cells in the four project colours.
+   PICTURE: the pixel name, a pixel scoreboard of real numbers, the timeline as pixel bars, and 36 generated pixel sprites for the 36 agents.
+   COLOUR and TYPE: near-black ground with eight pixel colours (pink, orange, yellow, lime, teal, cyan, blue, violet); bitmap headings, Geist for reading, Geist Mono for labels.
+   LAYOUT: open sections on a 1120px axis, split by pixel stitch rules; no cards.
+   Not the friend's site: no blurred pixel field, no white card, no pixel webfont, no colour bar under the name. */
+:root,:root[data-theme]{color-scheme:dark;--paper:#0f0d16;--tint:#1f1b2c;--ink:#f3effa;--mute:#aaa4bd;--soft:#3b3550;
+ --pink:#ff4fa3;--orange:#ff8a3d;--yellow:#ffd23f;--lime:#9be35a;--teal:#2fd6c3;--cyan:#4cc9ff;--blue:#5b7cff;--violet:#a68bff;
+ --product:var(--pink);--tool:var(--violet);--client:var(--teal);--side:var(--orange);--lab:210px;
+ --stitch:repeating-linear-gradient(90deg,var(--pink) 0 4px,transparent 0 8px,var(--orange) 0 12px,transparent 0 16px,var(--yellow) 0 20px,transparent 0 24px,var(--lime) 0 28px,transparent 0 32px,var(--teal) 0 36px,transparent 0 40px,var(--cyan) 0 44px,transparent 0 48px,var(--blue) 0 52px,transparent 0 56px,var(--violet) 0 60px,transparent 0 64px);
+ --dither:conic-gradient(var(--side) 25%,transparent 0 50%,var(--side) 0 75%,transparent 0) 0 0/4px 4px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+h1,h2,h3,h4{font-weight:600;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+.mute{color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(4vw,16px)}
+/* bitmap lettering: each word is an SVG of squares, so words still wrap */
+[data-px]{--h:36px;line-height:0}
+[data-px] svg{display:inline-block;height:var(--h);width:auto;margin:0 calc(var(--h)*3/7) calc(var(--h)*2/7) 0}
+/* pixel-stepped corners for buttons and chips; focus ring drawn inside so the clip cannot hide it */
+.btn,.chip,.xp .tag,.tags span{clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
+.btn:focus-visible,.chip:focus-visible{outline:2px dashed currentColor;outline-offset:-7px}
+/* menu */
+.menubar{background:var(--paper);position:relative;z-index:5}
+.menubar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--stitch)}
+.menubar .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:0 22px;padding:0 max(4vw,16px)}
+.menubar a{font:14px "Geist Mono",monospace;text-decoration:none;min-height:50px;display:inline-flex;align-items:center;color:var(--mute);flex:none}
+.menubar a:hover{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.menubar .me{color:var(--ink);font-weight:500;margin-right:auto;gap:10px}
+.menubar .me::before{content:"";width:16px;height:16px;flex:none;background:conic-gradient(var(--tool) 25%,var(--side) 0 50%,var(--client) 0 75%,var(--product) 0)}
+@media(min-width:900px){.menubar{position:sticky;top:0}}
+@media(max-width:760px){.menubar .in{overflow-x:auto;scrollbar-width:none}.menubar .me{margin-right:8px}}
+/* hero */
+.hero{--nh:clamp(56px,11vw,128px);position:relative;padding-top:clamp(40px,7vw,96px);padding-bottom:clamp(36px,5vw,64px)}
+.hero::after{content:"";position:absolute;top:clamp(36px,6vw,84px);right:max(4vw,16px);width:12px;height:12px;background:var(--product);
+ box-shadow:-48px 36px var(--yellow),-132px 12px var(--cyan),-24px 96px var(--orange),-180px 72px var(--lime),-84px 120px var(--violet),-12px 168px var(--teal),-228px 132px var(--blue),-156px 192px var(--pink),-60px 228px var(--yellow),-264px 48px var(--orange)}
+.kick{font-size:18px;color:var(--mute);max-width:calc(100% - 220px)}
+.kick b{color:var(--ink);font-weight:600}
+/* photo column takes what the name leaves, up to 380px; buttons sit under the intro */
+.htop{display:grid;grid-template-columns:minmax(0,1fr) min(380px,calc(100% - var(--nh)*5 - 40px));grid-template-areas:"name photo" "intro photo" "links photo";grid-template-rows:auto auto 1fr;column-gap:40px;align-items:start;margin-top:clamp(20px,2.6vw,32px)}
+.pxname{--h:var(--nh);grid-area:name}
+/* photo sits above the confetti, stepped corners like the buttons */
+.photo{grid-area:photo;position:relative;z-index:1;width:100%;height:auto;object-fit:cover;background:var(--tint);clip-path:polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px))}
+.pxname svg{display:block}
+.pxname rect{animation:pop .45s steps(1) both;animation-delay:var(--d)}
+@keyframes pop{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.pxname rect{animation:none}html{scroll-behavior:auto}}
+.intro{grid-area:intro;font-size:19px;line-height:1.5;max-width:60ch}
+.intro p+p{margin-top:12px;font-size:17px}
+.intro strong{font-weight:600}
+.links{grid-area:links;margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:500 15px "Geist Mono",monospace;display:inline-flex;align-items:center;min-height:46px;padding:0 20px;text-decoration:none;background:var(--tint);color:var(--ink)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid{background:var(--product);color:var(--paper)}
+.btn.solid:hover{background:var(--ink)}
+/* project icons: one generated sprite per project, in its category colour */
+.ico{display:inline-block;width:.95em;height:.95em;flex:none;line-height:0}.ico svg{width:100%;height:100%;fill:var(--c,var(--side))}
+/* dock: each project as an icon; they drop in when the dock scrolls into view */
+.dock{margin-top:clamp(28px,3.4vw,44px)}
+.dl{font:13px/1.5 "Geist Mono",monospace;color:var(--mute);min-height:20px;margin-bottom:6px}
+.dk{display:flex;flex-wrap:wrap}
+.dk a{display:grid;place-items:center;width:34px;height:34px}
+@media(prefers-reduced-motion:no-preference){.dk a{opacity:0}.dock.go .dk a{opacity:1;animation:drop .6s steps(8,end) both;animation-delay:calc(var(--wait,0ms) + var(--i)*45ms)}}
+.dk a:nth-child(5){margin-right:14px}
+.dk a:hover,.dk a:focus-visible{background:var(--tint)}
+.dk .ico{width:24px;height:24px}
+@keyframes drop{0%{transform:translateY(-120px);opacity:0}70%{transform:translateY(5px);opacity:1}100%{transform:none}}
+/* scoreboard */
+.score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px;padding-top:30px;background:var(--stitch) 0 0/100% 4px no-repeat}
+.score b{--h:clamp(28px,3vw,36px);display:block}
+.score span{display:block;margin-top:4px;font-size:15px;color:var(--mute)}
+/* sections, split by stitch rules */
+main{counter-reset:s;padding-bottom:40px}
+.pnl{margin-top:clamp(56px,8vw,104px);padding-top:14px;background:var(--stitch) 0 0/100% 4px no-repeat}
+main>.pnl{counter-increment:s}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font:13px/1.5 "Geist Mono",monospace;color:var(--mute);padding-top:4px}
+main>.pnl>.ph span:first-child::before{content:counter(s,decimal-leading-zero) " / "}
+.pad{padding-top:clamp(20px,2.6vw,30px)}
+h2[data-px]{--h:clamp(24px,3.2vw,38px)}
+#timeline h2{color:var(--yellow)}#work h2{color:var(--cyan)}#index h2{color:var(--lime)}#experience h2{color:var(--orange)}#skills h2{color:var(--violet)}#contact h2{color:var(--pink)}
+.agents h4{color:var(--teal)}
+.score div:nth-child(1) b{color:var(--yellow)}.score div:nth-child(2) b{color:var(--cyan)}.score div:nth-child(3) b{color:var(--pink)}.score div:nth-child(4) b{color:var(--lime)}
+.sub{color:var(--mute);margin-top:2px;max-width:64ch}
+/* swatches: solid cells, side projects dithered */
+.c-product{--c:var(--product)}.c-tool{--c:var(--tool)}.c-client{--c:var(--client)}
+.sw{display:inline-block;width:12px;height:12px;flex:none;background:var(--c)}
+.sw.c-side,.tlr .b.c-side{background:var(--dither)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mute);margin:6px 0 22px}
+.legend span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+/* timeline as pixel bars */
+.tl{position:relative;padding-top:28px;margin-bottom:28px}
+.tl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 6px)}
+.grid{position:absolute;top:0;bottom:0;left:var(--lab);right:0;pointer-events:none}
+.grid i{position:absolute;top:0;bottom:0;border-left:1px dashed var(--soft)}
+.grid i span{position:absolute;top:2px;left:6px;font:13px "Geist Mono",monospace;font-style:normal;color:var(--mute)}
+.grid i .s{display:none}
+.grid .now{top:24px;border-left:3px solid var(--product)}
+.grid .now span{top:auto;bottom:-26px;left:auto;right:6px;color:var(--ink);font-weight:500}
+.tlr{position:relative;display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;min-height:28px;text-decoration:none;color:var(--mute);font-size:14px}
+.tlr:hover,.tlr:focus-visible{background:var(--tint);color:var(--ink)}
+.tlr .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:12px}
+.tlr .t{position:relative;height:28px}
+.tlr .b{position:absolute;top:9px;height:10px;min-width:8px;background:repeating-linear-gradient(90deg,var(--c) 0 8px,transparent 8px 10px)}
+.tlr.off{opacity:.18}
+/* start here: featured projects as numbered rows */
+.start{list-style:none;margin:22px 0 0;padding:0;background:repeating-linear-gradient(90deg,var(--soft) 0 4px,transparent 4px 8px) 0 100%/100% 2px no-repeat}
+.start a{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,20em) 28px;gap:4px 20px;align-items:center;min-height:76px;padding:14px 6px;text-decoration:none;background:repeating-linear-gradient(90deg,var(--soft) 0 4px,transparent 4px 8px) 0 0/100% 2px no-repeat}
+.start a:hover,.start a:focus-visible{background-color:var(--tint)}
+.start b{--h:28px;color:var(--c,var(--side))}.start b svg{margin:0}
+.start .nm{display:flex;align-items:center;gap:10px;font-weight:600;font-size:21px;letter-spacing:-.01em}
+.start .hk{display:block;color:var(--mute);font-size:16px;margin-top:2px;max-width:62ch}
+.start .rl{color:var(--mute);font:14px/1.5 "Geist Mono",monospace}
+.start .x{font:500 20px/1 "Geist Mono",monospace;text-align:right}
+/* filter */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px}
+.filters .lbl{font:14px "Geist Mono",monospace;color:var(--mute);margin-right:6px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:0;background:var(--tint);color:var(--ink);cursor:pointer}
+.chip:hover{background:var(--soft)}
+.chip[aria-pressed=true]{background:var(--tool);color:var(--paper);font-weight:600}
+.status{font-size:15px;color:var(--mute);margin-top:14px;min-height:24px}
+/* case studies */
+.case{background-image:repeating-linear-gradient(90deg,var(--soft) 0 4px,transparent 4px 8px)}
+.case .pad{display:grid;grid-template-columns:minmax(0,18em) minmax(0,1fr);gap:16px 48px}
+.meta{display:flex;flex-direction:column;gap:7px}
+.meta h3{font-size:clamp(26px,2.8vw,34px);display:flex;align-items:center;gap:.4em}
+.when{font:14px/1.5 "Geist Mono",monospace}
+.who{font-size:15px;color:var(--mute)}
+.live{font-weight:600;font-size:15px;align-self:flex-start;padding:4px 0;text-decoration-thickness:2px;text-underline-offset:4px}
+.pitch{font-size:20px;line-height:1.45;max-width:62ch}
+ul.pts{list-style:none;margin:14px 0 0;padding:0;color:var(--mute);max-width:70ch}
+ul.pts li{position:relative;margin:7px 0;padding-left:20px}
+ul.pts li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;background:var(--c,var(--ink))}
+.case[data-cat=product]{--c:var(--product)}.case[data-cat=tool]{--c:var(--tool)}.case[data-cat=client]{--c:var(--client)}.case[data-cat=side]{--c:var(--side)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{font:13px "Geist Mono",monospace;padding:3px 10px;background:var(--tint)}
+.agents{margin-top:clamp(28px,3.4vw,44px);padding-top:18px;background:var(--stitch) 0 0/100% 4px no-repeat}
+.agents h4[data-px]{--h:24px}
+.ag{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:2px 20px}
+.ag li{display:flex;align-items:center;gap:10px;font-size:15px;padding:5px 0}
+.ag svg{width:22px;height:22px;flex:none;fill:var(--ink)}
+.ag .core{font-weight:600}.ag .core svg{fill:var(--product)}
+.ag .self{font-weight:600}.ag .self svg{fill:var(--tool)}
+/* index */
+.row{background:repeating-linear-gradient(90deg,var(--soft) 0 4px,transparent 4px 8px) 0 0/100% 2px no-repeat}
+.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,10.5em) 28px;gap:4px 16px;align-items:center;min-height:54px;padding:8px 6px}
+.row summary::-webkit-details-marker{display:none}
+.row summary:hover,.row[open] summary,.row:target summary{background:var(--tint)}
+.row .n{font-weight:600;display:flex;align-items:center;gap:10px}
+.row .k{display:inline-flex;align-items:center;gap:9px;color:var(--mute);font-size:15px}
+.row .w{color:var(--mute);font:14px "Geist Mono",monospace}
+.row .x{font:500 22px/1 "Geist Mono",monospace;text-align:right;transition:transform .2s}
+.row[open] .x{transform:rotate(45deg)}
+.row .more{padding:6px 6px 24px;display:grid;gap:10px}
+.row .more .pitch{font-size:17px}
+.row .more ul.pts{margin-top:0}
+.none{padding:18px 6px;color:var(--mute)}
+/* experience */
+.xp{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:6px 28px;padding:22px 0;background:repeating-linear-gradient(90deg,var(--soft) 0 4px,transparent 4px 8px) 0 0/100% 2px no-repeat}
+.xp:first-of-type{background:none}
+.xp .d{font:14px/1.6 "Geist Mono",monospace;color:var(--mute)}
+.xp h3{font-size:21px}
+.xp .org{color:var(--mute);font-size:15px;margin:4px 0 8px}
+.xp .desc{max-width:66ch}
+.xp .tag{font:13px "Geist Mono",monospace;padding:3px 10px;background:var(--tint);align-self:start;white-space:nowrap}
+/* skills */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:28px 44px;margin-top:6px}
+.cols h3{font-size:18px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.cols h3::before{content:"";width:8px;height:8px;background:var(--dot,var(--ink))}
+.cols div:nth-child(1){--dot:var(--pink)}.cols div:nth-child(2){--dot:var(--orange)}.cols div:nth-child(3){--dot:var(--yellow)}.cols div:nth-child(4){--dot:var(--lime)}.cols div:nth-child(5){--dot:var(--teal)}.cols div:nth-child(6){--dot:var(--cyan)}.cols div:nth-child(7){--dot:var(--blue)}
+.cols p{color:var(--mute)}
+/* contact */
+#contact h2[data-px]{--h:clamp(40px,6vw,68px)}
+.say{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.more-l{list-style:none;margin:0;padding:0}
+.more-l a{font:600 clamp(22px,2.6vw,30px)/1.2 Geist,sans-serif;letter-spacing:-.02em;display:inline-flex;min-height:52px;align-items:center;text-decoration-thickness:3px;text-underline-offset:7px;overflow-wrap:anywhere}
+.more-l a:hover{color:var(--product)}
+footer{padding:8px 0 44px;font-size:14px;color:var(--mute)}
+@media(max-width:820px){.case .pad,.say{grid-template-columns:minmax(0,1fr)}.hero::after{display:none}.kick{max-width:none}
+ .start a{grid-template-columns:36px minmax(0,1fr) 18px;align-items:start}.start b{--h:20px;padding-top:6px}.start .rl{grid-column:2;grid-row:2}.start .x{grid-column:3;grid-row:1;padding-top:6px}}
+@media(max-width:760px){.score{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+ .row summary{grid-template-columns:minmax(0,1fr) 28px}
+ .row .n{grid-column:1}.row .x{grid-column:2;grid-row:1}
+ .row .k,.row .w{grid-column:1/-1}
+ .xp{grid-template-columns:minmax(0,1fr)}.xp .tag{justify-self:start}
+}
+@media(max-width:600px){
+ .hero{--nh:17vw}
+ .htop{grid-template-columns:minmax(0,1fr);grid-template-areas:"name" "photo" "intro" "links"}
+ .photo{width:min(80%,320px);margin-bottom:24px}
+ :root{--lab:0px}
+ .tlr{grid-template-columns:minmax(0,1fr);padding-top:4px}
+ .tlr .n{justify-self:start;position:relative;background:var(--paper);padding-right:6px}
+ .tlr .t{height:20px}.tlr .b{top:5px}
+ .grid i .l{display:none}.grid i .s{display:inline}
+ .grid i span{left:3px}
+}
+</style>
+</head>
+<body>
+<nav class="menubar" aria-label="Sections"><div class="in">
+ <a class="me" href="#top">Sam Jenson</a>
+ <a href="#work">Work</a><a href="#timeline">Timeline</a><a href="#index">All projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero wrap" id="top">
+ <p class="kick"><b>AI Engineer Intern</b> at DAVID AI · Information Systems, BYU ’27</p>
+ <div class="htop">
+  <h1 class="pxname" data-px="name">Sam Jenson</h1>
+  <img class="photo" src="sam.jpg" width="800" height="1000" alt="Sam giving a thumbs-up on a forest path in Japan">
+  <div class="intro">
+   <p>I build AI agents that do real work for small businesses: they find leads, answer the phone, follow up and book the job. Since joining DAVID in March 2026 I’ve built 27 projects. Here are my <strong>top 16</strong>, from the company’s flagship product to the websites its clients sell from.</p>
+   <p class="mute">I work AI-first. I scope each change, direct coding agents (Claude Code) in parallel, review every diff, and run type checks, tests and builds before anything ships.</p>
+  </div>
+  <div class="links">
+   <a class="btn solid" href="mailto:sammjenson@gmail.com">Email me</a>
+       <a class="btn" href="https://www.linkedin.com/in/sammjenson/" target="_blank" rel="noopener">LinkedIn</a>
+       <a class="btn" href="https://github.com/sammjen" target="_blank" rel="noopener">GitHub</a>
+  </div>
+ </div>
+ <nav class="dock" aria-label="Top projects">
+  <p class="dl" id="dockl" aria-hidden="true"></p>
+  <div class="dk" id="dock"></div>
+ </nav>
+</header>
+<section class="wrap" aria-label="In numbers"><div class="score">
+ <div><b data-px>16</b><span>top projects since March 2026</span></div>
+ <div><b data-px>36</b><span>agents in DAVID Engine</span></div>
+ <div><b data-px>1,758</b><span>of DAVID Engine’s 1,857 commits</span></div>
+ <div><b data-px>10</b><span>months at DAVID AI</span></div>
+</div></section>
+
+<main class="wrap">
+<section class="pnl" id="work">
+ <div class="ph"><span>work</span><span id="fcount"></span></div>
+ <div class="pad">
+  <h2 data-px>Start here</h2>
+  <p class="sub">The five projects that best show my work. Each one links to its full write-up below.</p>
+  <ol class="start" id="start"></ol>
+  <div class="filters" id="filters" role="group" aria-label="Filter projects by skill"></div>
+  <p class="status" id="status" aria-live="polite"></p>
+ </div>
+</section>
+<div id="cases" style="display:grid;gap:inherit"></div>
+
+<section class="pnl" id="timeline">
+ <div class="ph"><span>timeline</span><span>Mar – Dec 2026</span></div>
+ <div class="pad">
+  <h2 data-px>Top 16, one timeline</h2>
+  <div class="legend" aria-hidden="true">
+   <span><i class="sw c-product"></i>Products &amp; platforms</span>
+   <span><i class="sw c-tool"></i>AI agents &amp; internal tools</span>
+   <span><i class="sw c-client"></i>Client builds</span>
+   <span><i class="sw c-side"></i>Side projects</span>
+  </div>
+  <div class="tl" id="tl" aria-label="Project timeline. Select a project to read about it."></div>
+ </div>
+</section>
+
+<section class="pnl" id="index">
+ <div class="ph"><span>index</span><span id="icount"></span></div>
+ <div class="pad">
+  <h2 data-px>Everything else</h2>
+  <p class="sub" style="margin-bottom:20px">The rest of the work at DAVID, client builds and side projects. Select one for the details.</p>
+  <div id="rows"></div>
+ </div>
+</section>
+
+<section class="pnl" id="experience">
+ <div class="ph"><span>experience</span><span>2024 – now</span></div>
+ <div class="pad">
+  <h2 data-px>Experience</h2>
+  <div class="xp"><p class="d">Mar 2026 – now</p><div><h3>AI Engineer Intern</h3><p class="org">DAVID AI · Provo, UT</p><p class="desc">Working with DAVID’s technical co-founder as lead developer of DAVID Engine, the company’s flagship SaaS product. Built AI products for customers that run at 90% margins and average $3k in monthly recurring revenue, plus the sales-ops automation behind the team and websites for home-services clients. Started DAVID AI’s R&amp;D department to test new products for use inside and outside the business.</p></div><span class="tag">work</span></div>
+  <div class="xp"><p class="d">Sep 2025 – Mar 2026</p><div><h3>Developer and systems tester</h3><p class="org">BYU Continuing Education · Provo, UT</p><p class="desc">Cross-platform QA in Jira and Visual Studio for registration features used by over a million people a year, and CMS-built sites for 1,000+ monthly users.</p></div><span class="tag">work</span></div>
+  <div class="xp"><p class="d">Sep 2024 – Sep 2025</p><div><h3>Receptionist</h3><p class="org">BYU Kennedy Center · Provo, UT</p><p class="desc">Streamlined budget reconciliation and handled logistics for 30+ visiting lecturers and diplomats.</p></div><span class="tag">work</span></div>
+  <div class="xp"><p class="d">Feb 2024 – Jan 2025</p><div><h3>Project assistant</h3><p class="org">For The Strength of Youth · Provo, UT</p><p class="desc">Coordinated 2,000 counselor flight itineraries over 13 weeks with 100% on-time travel.</p></div><span class="tag">work</span></div>
+  <div class="xp"><p class="d">Apr 2027</p><div><h3>BS, Information Systems</h3><p class="org">BYU Marriott School of Business · Provo, UT</p><p class="desc">Data Analytics emphasis, STEM-certified. GPA 3.86, BYU Academic Scholarship, member of the Association for Information Systems. Coursework in machine learning, exploratory data analysis, systems design, data communication and Excel for business. INTEX II team project: a donor impact dashboard on React, Supabase and ASP.NET (C#).</p></div><span class="tag">education</span></div>
+ </div>
+</section>
+
+<section class="pnl" id="skills">
+ <div class="ph"><span>skills</span><span>from the projects above</span></div>
+ <div class="pad">
+  <h2 data-px>Skills</h2>
+  <div class="cols">
+   <div><h3>AI and agents</h3><p>AI coding agents (Claude Code, Codex), Claude API (tool use, structured output, vision), Gemini, Vercel AI SDK, ElevenLabs voice agents, embeddings, MCP servers, agent evaluation with simulated callers and labelled scoring, grounding guardrails and human approval steps.</p></div>
+   <div><h3>Languages</h3><p>TypeScript, JavaScript, Python, SQL, HTML and CSS, Microsoft VBA. C# from coursework. I also speak conversational Nepali.</p></div>
+   <div><h3>Web and apps</h3><p>Next.js, React, Astro, Tailwind, Express, FastAPI, Flask, Chrome extensions (Manifest V3), progressive web apps.</p></div>
+   <div><h3>Data and infrastructure</h3><p>Supabase and Postgres (row-level security, migrations, materialized views), MySQL, SQLite, Vercel, Railway, Docker, AWS (EC2, Elastic Beanstalk), GitHub Actions, Inngest, scheduled jobs. Git, Jira and Bitbucket.</p></div>
+   <div><h3>Integrations</h3><p>Twilio, RingCentral, Attio, HubSpot, Slack, Google Workspace and Places APIs, Stripe, Resend, Firecrawl, DataForSEO, Instantly, Unipile, Housecall Pro.</p></div>
+   <div><h3>Quality and compliance</h3><p>Vitest, Playwright, pytest, axe-core accessibility audits, CI on every push. TCPA and CAN-SPAM, do-not-call lists, consent, quiet hours and opt-outs.</p></div>
+   <div><h3>Analytics</h3><p>Tableau, Power BI, advanced Excel, pandas and Matplotlib.</p></div>
+  </div>
+ </div>
+</section>
+
+
+
+<section class="pnl" id="contact">
+ <div class="ph"><span>contact</span><span>2026</span></div>
+ <div class="pad say">
+  <div><h2 data-px>Say hi</h2><p class="sub">I’m looking for teams building AI products that real businesses depend on. Email is the fastest way to reach me.</p></div>
+  <ul class="more-l">
+   <li><a href="mailto:sammjenson@gmail.com">sammjenson@gmail.com</a></li>
+   <li><a href="https://www.linkedin.com/in/sammjenson/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+   <li><a href="https://github.com/sammjen" target="_blank" rel="noopener">GitHub ↗</a></li>
+  </ul>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">Built from my own git history, December 2026. DAVID’s code is private, so internal work is described without client data. Pokémon is a trademark of Nintendo and The Pokémon Company; TCG Tracker isn’t affiliated with either.</div></footer>
+
+<script>
+{
+const P = [
+ {id:'david-engine',cat:'product',lead:1,feat:1,file:'david-engine.md',name:'DAVID Engine',when:'Sep 30 – now',span:[['09-30','12-10']],who:'Lead developer · 1,758 of 1,857 commits',
+  hook:'DAVID’s AI revenue platform, rebuilt from an empty repo. 36 AI agents, live with real clients.',
+  pitch:'DAVID’s AI revenue engine, rebuilt from an empty repo. One app holds the client workspace, the operator console and onboarding, and runs a team of AI agents for each client. Real accounts went live three days after the first commit.',
+  pts:['36 AI agents, including seven core channels: Lead Scout, outbound email, LinkedIn, outbound voice, an AI receptionist, a website sales concierge and account intelligence.','A shared follow-up engine: code picks who is due, Claude drafts, and code checks every number, link and promise before a human approves. Eight agents run on it.','Multi-tenant Supabase Postgres with row-level security, roles and invites, a model budget per workspace, Stripe billing, 18 scheduled jobs, and an MCP server so AI assistants can work inside a workspace.','15+ integrations, including ElevenLabs voice, Instantly, Unipile, Apollo, DataForSEO, Firecrawl, HubSpot, Slack, Google Calendar and SAM.gov.','4,700+ automated tests. An audit of the agents on Dec 2 found no high-severity issues, and all 87 smaller ones were fixed the next day.','Before this I co-developed RevEngine v1 (113 of 274 commits), getting its agents working end to end with real providers before client demos, then led the reset that became DAVID Engine.'],
+  tags:['Next.js','React','TypeScript','Tailwind','Supabase','Postgres','Vercel','Railway','Claude API','Gemini','ElevenLabs','MCP']},
+ {id:'agent-lab',feat:1,file:'revenue-engine-agents.md',cat:'product',name:'Agent Lab',when:'Nov 2 – 11',span:[['11-02','11-11']],who:'Sole developer',
+  hook:'Where I build and score each agent before it ships. Six agents went from here into DAVID Engine.',
+  pitch:'A local lab where I build and measure each agent before it ships, with simulated callers, labelled scoring and model-cost comparisons.',
+  pts:['Six agents built here and ported into DAVID Engine: Deal Follow-up, Estimate Recovery, Review & Referral, Lead Qualification, Local Search Manager and Voice of Customer.','In a 20-caller simulation, a receptionist that asks qualifying questions got all 20 verdicts right (vs 18) and needed no call-backs (vs 9).','Showed Claude Sonnet at low effort matching Opus for about 40–50% of the cost.'],
+  tags:['TypeScript','Node.js','Claude API','DataForSEO','ElevenLabs']},
+ {id:'vertical-backbone',feat:1,file:'vertical-backbone.md',cat:'product',name:'Vertical Backbone',when:'Sep 3 – 24',span:[['09-03','09-24']],who:'Sole developer · 172 commits',
+  hook:'A multi-tenant platform that answers, books and follows up every lead for local service businesses. 1,400+ tests.',
+  pitch:'A multi-tenant platform for local service businesses: capture every lead, answer it with an AI agent, book it and follow up. A new industry is a config file, not new code. Built up to pilot.',
+  pts:['TypeScript monorepo with tenant isolation, sealed secrets and idempotent webhooks.','1,065 unit and 339 integration tests at 91% line coverage. The full text → agent → booking → escalation loop ran live on Sep 15.','Five durable SMS follow-up sequences that respect quiet hours, consent and opt-outs.'],
+  tags:['TypeScript','Next.js','Supabase','Postgres','Inngest','Claude API','Twilio','ElevenLabs','Vitest','Playwright','GitHub Actions','Railway']},
+ {id:'foreman',feat:1,file:'hvac-os.md',cat:'product',name:'Foreman',when:'Jul 7 – Sep 9',span:[['07-07','09-09']],who:'Sole developer · 260 commits',link:['https://www.useforeman.ai','useforeman.ai'],
+  hook:'AI agents that recover revenue HVAC and plumbing contractors have already earned.',
+  pitch:'Software for HVAC and plumbing contractors whose AI agents recover revenue the business has already earned: open estimates, renewals, unpaid invoices and new leads.',
+  pts:['Six revenue agents, plus a two-way SMS agent that books, moves and cancels visits.','A household-level holdout experiment to measure real lift, with TCPA and CAN-SPAM rules built in.','709 unit tests and three end-to-end suites. Speed-to-lead texting ran live for an HVAC contractor from July 22.'],
+  tags:['React','TypeScript','Node.js','Express','SQLite','Docker','Railway','Claude API','Twilio','ElevenLabs','Vitest','Playwright']},
+
+ {id:'revops',feat:1,file:'attio-revops.md',cat:'tool',name:'RevOps Automation',when:'Apr 21 – Sep 23',span:[['04-21','09-23']],who:'Sole developer · 563 commits',
+  hook:'One AI backend joining DAVID’s CRM, phones, call recordings, calendar and email.',
+  pitch:'One backend that connected DAVID’s CRM, phones, call recorder, calendar and email, and automated the sales-ops loop with AI.',
+  pts:['AI pre-demo audits and post-demo proposals. Every recorded meeting becomes a CRM note, a follow-up draft, tasks and a suggested deal stage.','A live meeting analyzer that posts to Slack, with 84.6% recall on must-catch moments in an evaluation on hand-labelled calls.','Its front end on calls: a Chrome extension that streams Google Meet captions to the backend for live deal coaching. I found and fixed a Manifest V3 service-worker bug that silently dropped data.','Sales and call dashboards, plus a Claude tool-use chatbot with about 15 tools. 116 unit tests.'],
+  tags:['JavaScript','Node.js','Express','Railway','Claude API','Chrome extension','Attio','RingCentral','Firecrawl','Google APIs','Slack API','Playwright']},
+ {id:'neptune',cat:'tool',name:'Neptune lead engine',when:'May 18 – Jun 5',span:[['05-18','06-05']],who:'Sole developer · 25 commits',
+  pitch:'A multi-tenant engine that reads each inbound lead, replies in the business’s voice and logs it to the CRM.',
+  pts:['Claude parse-and-respond pipeline with multi-turn memory and safe fallback replies.','Adapters for Gmail, RingCentral SMS, Slack and Attio, verified end to end in production.','New clients onboard through config, with a strict line between core and client code.'],
+  tags:['JavaScript','Node.js','Express','Postgres','Claude API','Google APIs','Slack API','Attio','RingCentral','Railway']},
+ {id:'setpoint',cat:'tool',name:'Setpoint HVAC directory',when:'Jun 24 – Jul 16',span:[['06-24','07-16']],who:'Sole developer · 31 of 32 commits',link:['https://hvac-directory-eight.vercel.app','Live directory'],
+  pitch:'A national directory of HVAC contractors built from real data, made to rank for “best HVAC in [city]” searches and to double as a sales prospect list.',
+  pts:['A pipeline from Google Places to Firecrawl to SQLite to Astro: about 2,700 pages across 250 cities.','Weekly bot-published state data studies, with tests that fail the build if a claim overreaches.','Prospect export, a page for contractors and a claim-your-listing badge.'],
+  tags:['Python','SQLite','Astro','Firecrawl','Google APIs','Vercel','GitHub Actions']},
+ {id:'gas',cat:'tool',name:'Gas Schematic Tool',when:'Jun 26 – 30',span:[['06-26','06-30']],who:'Sole developer · 17 commits',
+  pitch:'Turns a photo of a hand-drawn gas piping sketch into a clean schematic, with every pipe size checked against code.',
+  pts:['Claude vision only reads the sketch; deterministic TypeScript draws the schematic and sizes each pipe.','Real IFGC 2021 sizing tables for natural gas and propane, checked in tests, so it never shows placeholder numbers.','An editable review screen, PDF export, a mobile layout and rate limits.'],
+  tags:['TypeScript','Node.js','Claude API','Railway']},
+ {id:'miner',cat:'tool',name:'Sales-call pain-point miner',when:'Jul 2 – 6',span:[['07-02','07-06']],who:'Sole developer',
+  pitch:'Pulled every recorded sales call from the CRM and used Claude to find which client problems were worth turning into products.',
+  pts:['328 transcripts, 1,708 tagged pain points, 22 themes.','A resumable extraction pipeline and a findings report for leadership.'],
+  tags:['Python','Claude API','Attio']},
+ {id:'stephanie',cat:'client',name:'AI voice and SMS receptionist',when:'Apr 14 – Jun 22',span:[['04-14','06-22']],who:'Sole developer · 63 commits',
+  pitch:'An AI receptionist for a local fence contractor that answered calls and texts, qualified callers and booked estimates, then became a missed-call assistant.',
+  pts:['Voice (ElevenLabs) and SMS (Claude tool use) agents sharing one set of booking and qualification logic.','Voicemail to transcript to Claude triage to a text for the owner, then follow-up texts, verified end to end in production on June 10.','Wrote the client-facing proposal for the pivot.'],
+  tags:['Python','Flask','Postgres','Claude API','ElevenLabs','Twilio','Google APIs','Railway']},
+ {id:'demos',cat:'client',name:'Four demo agents in 48 hours',when:'Aug 13 – 14',span:[['08-13','08-14']],who:'Sole developer',
+  pitch:'Four working AI agents built in two days for an agency client’s video shoot.',
+  pts:['An ops agent that triages Gmail and Calendar into Slack: 29 unattended overnight runs, no errors.','A voice-agent test harness comparing five LLMs over 56 runs; the final run passed 78 of 79 criteria.','An AI brand audit with 82 tests in CI, and a content-repurposing system whose claims allowlist blocks invented statistics.'],
+  tags:['Python','JavaScript','Claude API','ElevenLabs','Google APIs','Slack API','Railway','Vercel','GitHub Actions']},
+ {id:'truth',cat:'client',name:'Truth HVAC',when:'Jun 10 – Aug 10',span:[['06-10','08-10']],who:'Developer · 49 of 53 commits',link:['https://www.truthhvac.co','truthhvac.co'],
+  pitch:'An HVAC company site whose quote form hands each lead to an AI system that texts the homeowner within seconds.',
+  pts:['40 service-by-city SEO pages with structured data, and a Claude blog autopilot that runs as a GitHub Action.','Lead capture with ad-click tracking and TCPA consent, wired into Foreman.','Removed unsupported proof claims, and fixed accessibility, security and social-card issues.'],
+  tags:['Next.js','React','TypeScript','Tailwind','Claude API','GitHub Actions','Vercel']},
+ {id:'jeffs',cat:'client',name:'Jeff’s Plumbing',when:'Aug 5 – Nov 6',span:[['08-05','11-06']],who:'Sole developer · 149 commits',link:['https://jeffsplumbing.com','jeffsplumbing.com'],
+  pitch:'Moved a Sacramento plumber off a slow WordPress site to a fast static site the next day, then rebuilt it to sell from Google Ads.',
+  pts:['Google Ads landing pages, and a serverless lead pipeline that keeps the ad-click data with every lead.','GA4, Tag Manager, Meta and Nextdoor tracking, plus Acorn Finance financing on the site.','Python QA scripts that check every page in headless Chrome.'],
+  tags:['HTML/CSS','JavaScript','Python','Supabase','Vercel']},
+ {id:'pipedrite',cat:'client',name:'Piped Rite Plumbing',when:'Aug 22 – now',span:[['08-22','12-10']],who:'Sole developer · 124 commits',link:['https://www.getpipedrite.com','getpipedrite.com'],
+  pitch:'A distinctive, accessible Astro site for a Texas plumber, where every claim traces back to the owner’s own words.',
+  pts:['Three redesigns from client calls, and the cut-over of the live domain on Dec 1.','Live Google reviews through the Places API, plus Housecall Pro booking.','axe-core accessibility, contrast and claim-source audits, with Node and Playwright tests.'],
+  tags:['Astro','TypeScript','Vercel','Google APIs','Supabase','Playwright']},
+
+ {id:'tcg',cat:'side',name:'TCG Tracker',when:'Jul 21 – Aug 17',span:[['07-21','08-17']],who:'Sole developer · 59 commits',
+  pitch:'A mobile web app for tracking a Pokémon card collection with daily market prices.',
+  pts:['A 20,444-card catalog with punctuation-insensitive search, and prices layered from three sources, refreshed by a daily job.','Set-completion binders, quick-add on mobile and phone-photo upload by QR code.','Row-level-security isolation tests, Playwright mobile tests and nine migrations, including a materialized view.'],
+  tags:['Next.js','React','TypeScript','Tailwind','Supabase','Postgres','Vercel','Vitest','Playwright']},
+ {id:'travelr',cat:'side',name:'Travelr',when:'Aug 4 – Sep 18',span:[['08-04','09-18']],who:'Sole developer · 20 commits',
+  pitch:'An AI trip-cost estimator: a season-aware budget, category by category, plus a packing list for the trip.',
+  pts:['Three parallel Claude calls with Zod-validated structured output, inside a 55-second serverless time limit.','Price anchors checked against the web, uncertain figures marked, and a quality gate on the AI’s output.','About 119 unit and Playwright tests running in GitHub Actions.'],
+  tags:['Next.js','React','TypeScript','Tailwind','Claude API','Vitest','Playwright','GitHub Actions']},
+];
+const AGENTS = {core:['Lead Scout','Outbound Email SDR','LinkedIn Outreach','Outbound Voice SDR','AI Receptionist','Website Sales Concierge','Account Intelligence'],
+ self:['Competitor Intelligence','Buying Signal Scout','AI Search Visibility'],
+ early:['Deal Follow-up','Estimate Recovery','Review & Referral','Renewal & Retention','Customer Win-back','Technical SEO Monitor','Search Rankings','Google Review Responder','Appointment Coordinator','Local Search Manager','Lead Qualification','Voice of Customer','Offer & Positioning','Customer Onboarding','Lifecycle Email','Expansion Scout','RFP Scout','PR & Podcast Booker','Creative Performance','Customer Proof','Social Content','Proposal Operations','Partner Development','Direct Mail','Buyer Journey Tester','Who-Buys Report']};
+const CAT = {product:'Products & platforms',tool:'AI agents & internal tools',client:'Client builds',side:'Side & school projects'};
+const KIND = {product:'Product',tool:'Agent or tool',client:'Client build',side:'Side project'};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CUM = [0,31,59,90,120,151,181,212,243,273,304,334,365];
+const doy = md => { const [m,d] = md.split('-').map(Number); return CUM[m-1] + d - 1; };
+const A0 = doy('03-01'), SPAN = 365 - A0;
+const pct = md => (doy(md) - A0) / SPAN * 100;
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const $ = id => document.getElementById(id);
+
+/* pixel lettering: a 5x7 bitmap alphabet drawn for this page, one SVG per word so headings still wrap */
+const FONT = {A:[14,17,17,31,17,17,17],B:[30,17,17,30,17,17,30],C:[14,17,16,16,16,17,14],D:[28,18,17,17,17,18,28],E:[31,16,16,30,16,16,31],F:[31,16,16,30,16,16,16],G:[14,17,16,23,17,17,15],H:[17,17,17,31,17,17,17],I:[14,4,4,4,4,4,14],J:[7,2,2,2,2,18,12],K:[17,18,20,24,20,18,17],L:[16,16,16,16,16,16,31],M:[17,27,21,21,17,17,17],N:[17,17,25,21,19,17,17],O:[14,17,17,17,17,17,14],P:[30,17,17,30,16,16,16],Q:[14,17,17,17,21,18,13],R:[30,17,17,30,20,18,17],S:[15,16,16,14,1,1,30],T:[31,4,4,4,4,4,4],U:[17,17,17,17,17,17,14],V:[17,17,17,17,17,10,4],W:[17,17,17,21,21,21,10],X:[17,17,10,4,10,17,17],Y:[17,17,10,4,4,4,4],Z:[31,1,2,4,8,16,31],
+ 0:[14,17,19,21,25,17,14],1:[4,12,4,4,4,4,14],2:[14,17,1,2,4,8,31],3:[31,2,4,2,1,17,14],4:[2,6,10,18,31,2,2],5:[31,16,30,1,1,17,14],6:[6,8,16,30,17,17,14],7:[31,1,2,4,8,8,8],8:[14,17,17,14,17,17,14],9:[14,17,17,15,1,2,12],
+ ',':[0,0,0,0,6,4,8],'.':[0,0,0,0,0,12,12],'&':[12,18,20,8,21,18,13],'-':[0,0,0,31,0,0,0],'’':[4,4,8,0,0,0,0]};
+const word = (w, paint) => {
+ let x = 0, r = '';
+ for (const ch of w.toUpperCase()) {
+  const g = FONT[ch]; if (!g) { x += 2; continue; }
+  const m = g.reduce((a, b) => a | b, 0), narrow = !/[A-Z0-9]/.test(ch);
+  const lo = narrow ? Math.clz32(m) - 27 : 0, hi = narrow ? Math.clz32(m & -m) - 27 : 4;
+  for (let y = 0; y < 7; y++) for (let c = lo; c <= hi; c++) if (g[y] >> (4 - c) & 1) r += `<rect x="${x + c - lo}" y="${y}" width=".84" height=".84"${paint ? paint() : ''}/>`;
+  x += hi - lo + 2;
+ }
+ return `<svg viewBox="0 0 ${x - 1.16} 7" aria-hidden="true" fill="currentColor">${r}</svg>`;
+};
+/* one 5x5 mirrored sprite per agent, seeded by its name */
+const sprite = (name, free) => {
+ let h = 2166136261, r, n;
+ for (const ch of name) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+ do {
+  r = ''; n = 0;
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 3; x++) if (h >>> (y * 3 + x) & 1) { n++; r += `<rect x="${x}" y="${y}" width=".86" height=".86"/>` + (x < 2 ? `<rect x="${4 - x}" y="${y}" width=".86" height=".86"/>` : ''); }
+  h = Math.imul(h, 16777619) + 1;
+ } while (n < 6);
+ return `<svg viewBox="0 0 4.86 4.86" aria-hidden="true"${free ? ` style="fill:var(${['--orange','--yellow','--lime','--teal','--cyan','--blue'][(h >>> 0) % 6]})"` : ''}>${r}</svg>`;
+};
+let tag = '';
+const has = p => !tag || p.tags.includes(tag);
+
+/* timeline */
+const tl = $('tl');
+const rows = P.filter(p => p.span).sort((a,b) => doy(a.span[0][0]) - doy(b.span[0][0]));
+let grid = '';
+for (let m = 2; m < 12; m++) grid += `<i style="left:${pct(String(m+1).padStart(2,'0')+'-01')}%"><span class="l">${MON[m]}</span><span class="s">${MON[m][0]}</span></i>`;
+grid += `<i class="now" style="left:${pct('12-10')}%"><span>now</span></i>`;
+tl.innerHTML = `<div class="grid" aria-hidden="true">${grid}</div>` + rows.map(p =>
+ `<a class="tlr" href="#p-${p.id}" data-id="${p.id}" aria-label="${esc(p.name)}, ${esc(p.when)}"><span class="n">${esc(p.name)}</span><span class="t">${p.span.map(([s,e]) =>
+  `<span class="b c-${p.cat}" style="left:${pct(s)}%;width:${(doy(e)+1-doy(s))/SPAN*100}%"></span>`).join('')}</span></a>`).join('');
+
+/* case studies and index */
+const tagsHtml = p => `<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
+const ptsHtml = p => p.pts ? `<ul class="pts">${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : '';
+const linkHtml = p => p.link ? `<a class="live" href="${p.link[0]}" target="_blank" rel="noopener">${esc(p.link[1])} ↗</a>` : '';
+const agentsHtml = () => `<div class="agents"><h4 data-px>36 agents</h4>
+ <div class="legend"><span><i class="sw c-product"></i>Core channels (7)</span><span><i class="sw c-tool"></i>Self-serve (3)</span><span><i class="sw" style="background:conic-gradient(var(--orange) 25%,var(--lime) 0 50%,var(--cyan) 0 75%,var(--yellow) 0)"></i>Early versions at 1.0 (26)</span></div>
+ <ul class="ag">${AGENTS.core.map(a=>`<li class="core">${sprite(a)}${esc(a)}</li>`).join('')}${AGENTS.self.map(a=>`<li class="self">${sprite(a)}${esc(a)}</li>`).join('')}${AGENTS.early.map(a=>`<li>${sprite(a, 1)}${esc(a)}</li>`).join('')}</ul></div>`;
+const icon = p => `<i class="ico c-${p.cat}">${sprite(p.name)}</i>`;
+const feat = P.filter(p => p.feat);
+$('start').innerHTML = feat.map((p, i) => `<li><a class="c-${p.cat}" href="#p-${p.id}" data-id="${p.id}"><b data-px aria-hidden="true">0${i + 1}</b><span><span class="nm">${icon(p)}${esc(p.name)}</span><span class="hk">${esc(p.hook)}</span></span><span class="rl">${esc(p.who)}</span><span class="x" aria-hidden="true">↓</span></a></li>`).join('');
+$('cases').innerHTML = feat.map(p => `<article class="pnl case" id="p-${p.id}" data-id="${p.id}" data-cat="${p.cat}">
+ <div class="ph"><span>projects/${p.file}</span><span>${esc(KIND[p.cat])}</span></div>
+ <div class="pad"><div class="meta"><h3>${icon(p)}${esc(p.name)}</h3><p class="when">${esc(p.when)}</p><p class="who">${esc(p.who)}</p>${linkHtml(p)}${tagsHtml(p)}</div>
+ <div><p class="pitch">${esc(p.pitch)}</p>${ptsHtml(p)}</div></div>${p.lead ? agentsHtml() : ''}</article>`).join('');
+const rest = P.filter(p => !p.feat);
+$('rows').innerHTML = rest.map(p => `<details class="row" id="p-${p.id}" data-id="${p.id}"><summary><span class="n">${icon(p)}${esc(p.name)}</span><span class="k"><i class="sw c-${p.cat}"></i>${esc(CAT[p.cat])}</span><span class="w">${esc(p.when)}</span><span class="x" aria-hidden="true">+</span></summary>
+ <div class="more"><p class="who">${esc(p.who)}</p><p class="pitch">${esc(p.pitch)}</p>${ptsHtml(p)}${tagsHtml(p)}${linkHtml(p)}</div></details>`).join('') + '<p class="none" id="none" hidden></p>';
+$('icount').textContent = `${rest.length} files`;
+/* dock: featured five first, then the rest; the label names whichever icon is hovered or focused */
+const dock = $('dock'), dl = $('dockl'), dlIdle = `Top ${P.length} projects, start with the first five`;
+dock.innerHTML = [...feat, ...rest].map((p, i) => `<a href="#p-${p.id}" data-id="${p.id}" aria-label="${esc(p.name)}" style="--i:${i}">${icon(p)}</a>`).join('');
+dl.textContent = dlIdle;
+const dockName = e => { const a = e.target.closest('a'); const p = a && P.find(q => q.id === a.dataset.id); dl.textContent = p ? `${p.name} · ${p.when}` : dlIdle; };
+dock.addEventListener('mouseover', dockName); dock.addEventListener('focusin', dockName);
+dock.addEventListener('mouseleave', () => dl.textContent = dlIdle); dock.addEventListener('focusout', () => dl.textContent = dlIdle);
+/* drop the icons the first time the dock is in view, but never before the name has formed (~1.2s) */
+new IntersectionObserver(([e], o) => {
+ if (!e.isIntersecting) return;
+ o.disconnect();
+ dock.parentNode.style.setProperty('--wait', Math.max(0, 1200 - performance.now()) + 'ms');
+ dock.parentNode.classList.add('go');
+}, { threshold: .9, rootMargin: '0px 0px -10% 0px' }).observe(dock);
+
+/* skill filter */
+const count = {};
+P.forEach(p => p.tags.forEach(t => count[t] = (count[t]||0) + 1));
+const top = Object.keys(count).filter(t => count[t] > 2).sort((a,b) => count[b] - count[a] || a.localeCompare(b)).slice(0,16);
+const fl = $('filters');
+fl.innerHTML = `<span class="lbl">filter by skill</span><button class="chip" data-t="">All</button>` + top.map(t => `<button class="chip" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+const apply = () => {
+ const byId = Object.fromEntries(P.map(p => [p.id, p]));
+ document.querySelectorAll('.case,.row').forEach(el => el.hidden = !has(byId[el.dataset.id]));
+ tl.querySelectorAll('.tlr').forEach(r => r.classList.toggle('off', !has(byId[r.dataset.id])));
+ fl.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === tag)));
+ const n = P.filter(has).length, nr = rest.filter(has).length;
+ $('none').hidden = nr > 0; $('none').textContent = `No other projects use ${tag}.`;
+ $('status').textContent = tag ? `${n} of ${P.length} projects use ${tag}.` : `All ${P.length} projects. Pick a skill to see where I used it.`;
+ $('fcount').textContent = tag ? `${n} match` : `${P.length} projects`;
+};
+fl.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; tag = b.dataset.t === tag ? '' : b.dataset.t; apply(); });
+/* timeline and start-here links: clear a filter that hides the target, open an index row */
+document.addEventListener('click', e => {
+ const r = e.target.closest('a[data-id]'); if (!r) return;
+ const p = P.find(q => q.id === r.dataset.id);
+ if (!has(p)) { tag = ''; apply(); }
+ const d = $('p-' + p.id); if (d && d.tagName === 'DETAILS') d.open = true;
+});
+/* draw every [data-px] heading; the name gets seeded colours and a staggered pop-in */
+let seed = 11;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const NAMEPAL = ['--pink','--orange','--yellow','--lime','--teal','--cyan','--blue','--violet'];
+document.querySelectorAll('[data-px]').forEach(el => {
+ const t = el.textContent.trim();
+ const paint = el.dataset.px === 'name' ? () => ` style="fill:var(${NAMEPAL[rnd() * NAMEPAL.length | 0]});--d:${(rnd() * .7).toFixed(2)}s"` : null;
+ el.innerHTML = t.split(/\s+/).map(w => word(w, paint)).join('') + `<span class="sr">${esc(t)}</span>`;
+});
+apply();
+
+
+}
+</script>
+</body>
+</html>
