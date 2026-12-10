@@ -288,7 +288,7 @@ footer{padding:8px 0 44px;font-size:14px;color:var(--mute)}
  <div class="ph"><span>experience</span><span>2024 – now</span></div>
  <div class="pad">
   <h2 data-px>Experience</h2>
-  <div class="xp"><p class="d">Mar 2026 – now</p><div><h3>AI Engineer Intern</h3><p class="org">DAVID AI · Provo, UT</p><p class="desc">Working with DAVID’s technical co-founder as lead developer of DAVID Engine, the company’s flagship SaaS product. Built AI products for customers that run at 90% margins and average $3k in monthly recurring revenue, plus the sales-ops automation behind the team and websites for home-services clients. Started DAVID AI’s R&amp;D department to test new products for use inside and outside the business.</p></div><span class="tag">work</span></div>
+  <div class="xp"><p class="d">Mar 2026 – now</p><div><h3>AI Engineer Intern</h3><p class="org">DAVID AI · Provo, UT</p><p class="desc">Working with DAVID’s technical co-founder as lead developer of DAVID Engine, the company’s flagship SaaS product. Built AI products that customers pay for monthly, plus the sales-ops automation behind the team and websites for home-services clients. Started DAVID AI’s R&amp;D department to test new products for use inside and outside the business.</p></div><span class="tag">work</span></div>
   <div class="xp"><p class="d">Sep 2025 – Mar 2026</p><div><h3>Developer and systems tester</h3><p class="org">BYU Continuing Education · Provo, UT</p><p class="desc">Cross-platform QA in Jira and Visual Studio for registration features used by over a million people a year, and CMS-built sites for 1,000+ monthly users.</p></div><span class="tag">work</span></div>
   <div class="xp"><p class="d">Sep 2024 – Sep 2025</p><div><h3>Receptionist</h3><p class="org">BYU Kennedy Center · Provo, UT</p><p class="desc">Streamlined budget reconciliation and handled logistics for 30+ visiting lecturers and diplomats.</p></div><span class="tag">work</span></div>
   <div class="xp"><p class="d">Feb 2024 – Jan 2025</p><div><h3>Project assistant</h3><p class="org">For The Strength of Youth · Provo, UT</p><p class="desc">Coordinated 2,000 counselor flight itineraries over 13 weeks with 100% on-time travel.</p></div><span class="tag">work</span></div>
@@ -362,16 +362,16 @@ const P = [
   pts:['Claude parse-and-respond pipeline with multi-turn memory and safe fallback replies.','Adapters for Gmail, RingCentral SMS, Slack and Attio, verified end to end in production.','New clients onboard through config, with a strict line between core and client code.'],
   tags:['JavaScript','Node.js','Express','Postgres','Claude API','Google APIs','Slack API','Attio','RingCentral','Railway']},
  {id:'setpoint',cat:'tool',name:'Setpoint HVAC directory',when:'Jun 24 – Jul 16',span:[['06-24','07-16']],who:'Sole developer · 31 of 32 commits',link:['https://hvac-directory-eight.vercel.app','Live directory'],
-  pitch:'A national directory of HVAC contractors built from real data, made to rank for “best HVAC in [city]” searches and to double as a sales prospect list.',
-  pts:['A pipeline from Google Places to Firecrawl to SQLite to Astro: about 2,700 pages across 250 cities.','Weekly bot-published state data studies, with tests that fail the build if a claim overreaches.','Prospect export, a page for contractors and a claim-your-listing badge.'],
+  pitch:'A national directory of HVAC contractors built from real data, made to rank for “best HVAC in [city]” searches.',
+  pts:['A pipeline from Google Places to Firecrawl to SQLite to Astro: about 2,700 pages across 250 cities.','Weekly bot-published state data studies, with tests that fail the build if a claim overreaches.','A page for contractors and a claim-your-listing badge.'],
   tags:['Python','SQLite','Astro','Firecrawl','Google APIs','Vercel','GitHub Actions']},
  {id:'gas',cat:'tool',name:'Gas Schematic Tool',when:'Jun 26 – 30',span:[['06-26','06-30']],who:'Sole developer · 17 commits',
   pitch:'Turns a photo of a hand-drawn gas piping sketch into a clean schematic, with every pipe size checked against code.',
   pts:['Claude vision only reads the sketch; deterministic TypeScript draws the schematic and sizes each pipe.','Real IFGC 2021 sizing tables for natural gas and propane, checked in tests, so it never shows placeholder numbers.','An editable review screen, PDF export, a mobile layout and rate limits.'],
   tags:['TypeScript','Node.js','Claude API','Railway']},
  {id:'miner',cat:'tool',name:'Sales-call pain-point miner',when:'Jul 2 – 6',span:[['07-02','07-06']],who:'Sole developer',
-  pitch:'Pulled every recorded sales call from the CRM and used Claude to find which client problems were worth turning into products.',
-  pts:['328 transcripts, 1,708 tagged pain points, 22 themes.','A resumable extraction pipeline and a findings report for leadership.'],
+  pitch:'Used Claude to read recorded sales calls and find which client problems were worth turning into products.',
+  pts:['Tagged each pain point and grouped them into 22 themes.','A resumable extraction pipeline and a findings report for leadership.'],
   tags:['Python','Claude API','Attio']},
  {id:'stephanie',cat:'client',name:'AI voice and SMS receptionist',when:'Apr 14 – Jun 22',span:[['04-14','06-22']],who:'Sole developer · 63 commits',
   pitch:'An AI receptionist for a local fence contractor that answered calls and texts, qualified callers and booked estimates, then became a missed-call assistant.',
