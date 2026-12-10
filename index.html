@@ -74,15 +74,15 @@ p{margin:0}
 /* dock: each project as an icon; they drop in when the dock scrolls into view */
 .dock{margin-top:clamp(28px,3.4vw,44px)}
 .dl{font:13px/1.5 "Geist Mono",monospace;color:var(--mute);min-height:20px;margin-bottom:6px}
-.dk{display:flex;flex-wrap:wrap}
-.dk a{display:grid;place-items:center;width:34px;height:34px}
+.dk{--s:clamp(30px,5vw,60px);display:flex;flex-wrap:wrap;justify-content:space-between}
+.dk a{display:grid;place-items:center;width:var(--s);height:var(--s)}
 @media(prefers-reduced-motion:no-preference){.dk a{opacity:0}.dock.go .dk a{opacity:1;animation:drop .6s steps(8,end) both;animation-delay:calc(var(--wait,0ms) + var(--i)*45ms)}}
 .dk a:nth-child(5){margin-right:14px}
 .dk a:hover,.dk a:focus-visible{background:var(--tint)}
-.dk .ico{width:24px;height:24px}
+.dk .ico{width:calc(var(--s)*.72);height:calc(var(--s)*.72)}
 @keyframes drop{0%{transform:translateY(-120px);opacity:0}70%{transform:translateY(5px);opacity:1}100%{transform:none}}
 /* scoreboard */
-.score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px;padding-top:30px;background:var(--stitch) 0 0/100% 4px no-repeat}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;padding-top:30px;background:var(--stitch) 0 0/100% 4px no-repeat}
 .score b{--h:clamp(28px,3vw,36px);display:block}
 .score span{display:block;margin-top:4px;font-size:15px;color:var(--mute)}
 /* sections, split by stitch rules */
@@ -95,7 +95,7 @@ main>.pnl>.ph span:first-child::before{content:counter(s,decimal-leading-zero) "
 h2[data-px]{--h:clamp(24px,3.2vw,38px)}
 #timeline h2{color:var(--yellow)}#work h2{color:var(--cyan)}#index h2{color:var(--lime)}#experience h2{color:var(--orange)}#skills h2{color:var(--violet)}#contact h2{color:var(--pink)}
 .agents h4{color:var(--teal)}
-.score div:nth-child(1) b{color:var(--yellow)}.score div:nth-child(2) b{color:var(--cyan)}.score div:nth-child(3) b{color:var(--pink)}.score div:nth-child(4) b{color:var(--lime)}
+.score div:nth-child(1) b{color:var(--yellow)}.score div:nth-child(2) b{color:var(--cyan)}.score div:nth-child(3) b{color:var(--pink)}.score div:nth-child(4) b{color:var(--lime)}.score div:nth-child(5) b{color:var(--orange)}.score div:nth-child(6) b{color:var(--violet)}
 .sub{color:var(--mute);margin-top:2px;max-width:64ch}
 /* swatches: solid cells, side projects dithered */
 .c-product{--c:var(--product)}.c-tool{--c:var(--tool)}.c-client{--c:var(--client)}
@@ -210,6 +210,8 @@ footer{padding:8px 0 44px;font-size:14px;color:var(--mute)}
  .tlr .t{height:20px}.tlr .b{top:5px}
  .grid i .l{display:none}.grid i .s{display:inline}
  .grid i span{left:3px}
+ .dk{--s:min(56px,14vw);display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;row-gap:6px}
+ .dk a:nth-child(5){margin-right:0}.dk a:nth-child(6){grid-column:1}
 }
 </style>
 </head>
@@ -225,7 +227,7 @@ footer{padding:8px 0 44px;font-size:14px;color:var(--mute)}
   <h1 class="pxname" data-px="name">Sam Jenson</h1>
   <img class="photo" src="sam.jpg" width="800" height="1000" alt="Sam giving a thumbs-up on a forest path in Japan">
   <div class="intro">
-   <p>I build AI agents that do real work for small businesses: they find leads, answer the phone, follow up and book the job. Since joining DAVID in March 2026 I’ve built 27 projects. Here are my <strong>top 16</strong>, from the company’s flagship product to the websites its clients sell from.</p>
+   <p>I build AI agents that do real work for small businesses: they find leads, answer the phone, follow up and book the job. Since joining DAVID in March 2026 I’ve built 27 projects. Here are <strong>16 highlights</strong>, from the company’s flagship product to the websites its clients sell from.</p>
    <p class="mute">I work AI-first. I scope each change, direct coding agents (Claude Code) in parallel, review every diff, and run type checks, tests and builds before anything ships.</p>
   </div>
   <div class="links">
@@ -234,16 +236,18 @@ footer{padding:8px 0 44px;font-size:14px;color:var(--mute)}
        <a class="btn" href="https://github.com/sammjen" target="_blank" rel="noopener">GitHub</a>
   </div>
  </div>
- <nav class="dock" aria-label="Top projects">
+ <nav class="dock" aria-label="Highlighted projects">
   <p class="dl" id="dockl" aria-hidden="true"></p>
   <div class="dk" id="dock"></div>
  </nav>
 </header>
 <section class="wrap" aria-label="In numbers"><div class="score">
- <div><b data-px>16</b><span>top projects since March 2026</span></div>
+ <div><b data-px id="devmo">15</b><span>months as a developer, at BYU and DAVID AI</span></div>
+ <div><b data-px>1M+</b><span>yearly users of the BYU registration features I tested</span></div>
+ <div><b data-px>1K+</b><span>monthly users of the BYU sites I built</span></div>
+ <div><b data-px>16</b><span>highlighted projects of 27 built at DAVID</span></div>
  <div><b data-px>36</b><span>agents in DAVID Engine</span></div>
  <div><b data-px>1,758</b><span>of DAVID Engine’s 1,857 commits</span></div>
- <div><b data-px>10</b><span>months at DAVID AI</span></div>
 </div></section>
 
 <main class="wrap">
@@ -262,7 +266,7 @@ footer{padding:8px 0 44px;font-size:14px;color:var(--mute)}
 <section class="pnl" id="timeline">
  <div class="ph"><span>timeline</span><span>Mar – Dec 2026</span></div>
  <div class="pad">
-  <h2 data-px>Top 16, one timeline</h2>
+  <h2 data-px>16 highlights, one timeline</h2>
   <div class="legend" aria-hidden="true">
    <span><i class="sw c-product"></i>Products &amp; platforms</span>
    <span><i class="sw c-tool"></i>AI agents &amp; internal tools</span>
@@ -417,7 +421,7 @@ const $ = id => document.getElementById(id);
 /* pixel lettering: a 5x7 bitmap alphabet drawn for this page, one SVG per word so headings still wrap */
 const FONT = {A:[14,17,17,31,17,17,17],B:[30,17,17,30,17,17,30],C:[14,17,16,16,16,17,14],D:[28,18,17,17,17,18,28],E:[31,16,16,30,16,16,31],F:[31,16,16,30,16,16,16],G:[14,17,16,23,17,17,15],H:[17,17,17,31,17,17,17],I:[14,4,4,4,4,4,14],J:[7,2,2,2,2,18,12],K:[17,18,20,24,20,18,17],L:[16,16,16,16,16,16,31],M:[17,27,21,21,17,17,17],N:[17,17,25,21,19,17,17],O:[14,17,17,17,17,17,14],P:[30,17,17,30,16,16,16],Q:[14,17,17,17,21,18,13],R:[30,17,17,30,20,18,17],S:[15,16,16,14,1,1,30],T:[31,4,4,4,4,4,4],U:[17,17,17,17,17,17,14],V:[17,17,17,17,17,10,4],W:[17,17,17,21,21,21,10],X:[17,17,10,4,10,17,17],Y:[17,17,10,4,4,4,4],Z:[31,1,2,4,8,16,31],
  0:[14,17,19,21,25,17,14],1:[4,12,4,4,4,4,14],2:[14,17,1,2,4,8,31],3:[31,2,4,2,1,17,14],4:[2,6,10,18,31,2,2],5:[31,16,30,1,1,17,14],6:[6,8,16,30,17,17,14],7:[31,1,2,4,8,8,8],8:[14,17,17,14,17,17,14],9:[14,17,17,15,1,2,12],
- ',':[0,0,0,0,6,4,8],'.':[0,0,0,0,0,12,12],'&':[12,18,20,8,21,18,13],'-':[0,0,0,31,0,0,0],'’':[4,4,8,0,0,0,0]};
+ ',':[0,0,0,0,6,4,8],'.':[0,0,0,0,0,12,12],'&':[12,18,20,8,21,18,13],'-':[0,0,0,31,0,0,0],'+':[0,4,4,31,4,4,0],'’':[4,4,8,0,0,0,0]};
 const word = (w, paint) => {
  let x = 0, r = '';
  for (const ch of w.toUpperCase()) {
@@ -472,7 +476,7 @@ $('rows').innerHTML = rest.map(p => `<details class="row" id="p-${p.id}" data-id
  <div class="more"><p class="who">${esc(p.who)}</p><p class="pitch">${esc(p.pitch)}</p>${ptsHtml(p)}${tagsHtml(p)}${linkHtml(p)}</div></details>`).join('') + '<p class="none" id="none" hidden></p>';
 $('icount').textContent = `${rest.length} files`;
 /* dock: featured five first, then the rest; the label names whichever icon is hovered or focused */
-const dock = $('dock'), dl = $('dockl'), dlIdle = `Top ${P.length} projects, start with the first five`;
+const dock = $('dock'), dl = $('dockl'), dlIdle = `${P.length} highlighted projects, start with the first five`;
 dock.innerHTML = [...feat, ...rest].map((p, i) => `<a href="#p-${p.id}" data-id="${p.id}" aria-label="${esc(p.name)}" style="--i:${i}">${icon(p)}</a>`).join('');
 dl.textContent = dlIdle;
 const dockName = e => { const a = e.target.closest('a'); const p = a && P.find(q => q.id === a.dataset.id); dl.textContent = p ? `${p.name} · ${p.when}` : dlIdle; };
@@ -511,6 +515,7 @@ document.addEventListener('click', e => {
  const d = $('p-' + p.id); if (d && d.tagName === 'DETAILS') d.open = true;
 });
 /* draw every [data-px] heading; the name gets seeded colours and a staggered pop-in */
+{ const d = new Date; $('devmo').textContent = (d.getFullYear() - 2025) * 12 + d.getMonth() - 8; }
 let seed = 11;
 const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 const NAMEPAL = ['--pink','--orange','--yellow','--lime','--teal','--cyan','--blue','--violet'];
