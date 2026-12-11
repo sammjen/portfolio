@@ -22,7 +22,7 @@ const path = require('path');
     document.body.innerHTML = `<div id="og" class="hero">
       <p class="kick"><b>AI Engineer Intern</b> at DAVID AI · Information Systems, BYU ’27</p>
       <div><div class="name"></div>
-      <p class="tag">I build AI agents that do real work for small businesses.</p></div>
+      <p class="tag">AI-first developer across web, full-stack and analytics.</p></div>
       <div class="icons">${icons}</div><div class="rule"></div></div>`;
     document.querySelector('#og .name').append(name);
   });
