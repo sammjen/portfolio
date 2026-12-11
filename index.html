@@ -214,7 +214,7 @@ footer{padding:8px 0 44px;font-size:14px;color:var(--mute)}
   <h1 class="pxname" data-px="name">Sam Jenson</h1>
   <img class="photo" src="sam.jpg" width="900" height="900" alt="Sam smiling outside under a pink sunset sky">
   <div class="intro">
-   <p>I’m an AI-first developer with experience in web development, full-stack apps and analytics. Since joining DAVID in March 2026 I’ve built 27 projects. Here are <strong>16 highlights</strong>, from the company’s flagship full-stack product to client websites and data tools.</p>
+   <p>I’m an AI-first developer with experience in web development, full-stack apps and analytics. Since joining DAVID in March 2026 I’ve built 27 projects. Here are <strong>15 highlights</strong>, from the company’s flagship full-stack product to client websites and data tools.</p>
    <p class="mute">AI-first means I scope each change, direct coding agents (Claude Code) in parallel, review every diff, and run type checks, tests and builds before anything ships.</p>
   </div>
   <div class="links">
@@ -232,7 +232,7 @@ footer{padding:8px 0 44px;font-size:14px;color:var(--mute)}
  <div><b data-px id="devmo">15</b><span>months as a developer, at BYU and DAVID AI</span></div>
  <div><b data-px>1M+</b><span>yearly users of the BYU registration features I tested</span></div>
  <div><b data-px>1K+</b><span>monthly users of the BYU sites I built</span></div>
- <div><b data-px>16</b><span>highlighted projects of 27 built at DAVID</span></div>
+ <div><b data-px>15</b><span>highlighted projects of 27 built at DAVID</span></div>
  <div><b data-px>36</b><span>agents at v1.0 in DAVID Engine</span></div>
  <div><b data-px>4,700+</b><span>automated tests in DAVID Engine</span></div>
 </div></section>
@@ -335,7 +335,7 @@ const P = [
   pitch:'One backend that connected DAVID’s CRM, phones, call recorder, calendar and email, and automated the sales-ops loop with AI.',
   pts:['AI pre-demo audits and post-demo proposals. Every recorded meeting becomes a CRM note, a follow-up draft, tasks and a suggested deal stage.','A live meeting analyzer that posts to Slack, with 84.6% recall on must-catch moments in an evaluation on hand-labelled calls.','Its front end on calls: a Chrome extension that streams Google Meet captions to the backend for live deal coaching. I found and fixed a Manifest V3 service-worker bug that silently dropped data.','Sales and call dashboards, plus a Claude tool-use chatbot with about 15 tools. 116 unit tests.'],
   tags:['JavaScript','Node.js','Express','Railway','Claude API','Chrome extension','Attio','RingCentral','Firecrawl','Google APIs','Slack API','Playwright']},
- {id:'neptune',cat:'tool',name:'Neptune lead engine',when:'May 18 – Jun 5',who:'Sole developer · 25 commits',
+ {id:'lead-engine',cat:'tool',name:'Lead engine',when:'May 18 – Jun 5',who:'Sole developer · 25 commits',
   pitch:'A multi-tenant engine that reads each inbound lead, replies in the business’s voice and logs it to the CRM.',
   pts:['Claude parse-and-respond pipeline with multi-turn memory and safe fallback replies.','Adapters for Gmail, RingCentral SMS, Slack and Attio, verified end to end in production.','New clients onboard through config, with a strict line between core and client code.'],
   tags:['JavaScript','Node.js','Express','Postgres','Claude API','Google APIs','Slack API','Attio','RingCentral','Railway']},
@@ -355,10 +355,6 @@ const P = [
   pitch:'An AI receptionist for a local fence contractor that answered calls and texts, qualified callers and booked estimates, then became a missed-call assistant.',
   pts:['Voice (ElevenLabs) and SMS (Claude tool use) agents sharing one set of booking and qualification logic.','Voicemail to transcript to Claude triage to a text for the owner, then follow-up texts, verified end to end in production on June 10.','Wrote the client-facing proposal for the pivot.'],
   tags:['Python','Flask','Postgres','Claude API','ElevenLabs','Twilio','Google APIs','Railway']},
- {id:'demos',cat:'client',name:'Four demo agents in 48 hours',when:'Aug 13 – 14',who:'Sole developer',
-  pitch:'Four working AI agents built in two days for an agency client’s video shoot.',
-  pts:['An ops agent that triages Gmail and Calendar into Slack: 29 unattended overnight runs, no errors.','A voice-agent test harness comparing five LLMs over 56 runs; the final run passed 78 of 79 criteria.','An AI brand audit with 82 tests in CI, and a content-repurposing system whose claims allowlist blocks invented statistics.'],
-  tags:['Python','JavaScript','Claude API','ElevenLabs','Google APIs','Slack API','Railway','Vercel','GitHub Actions']},
  {id:'hvac-site',cat:'client',name:'HVAC company website',when:'Jun 10 – Aug 10',who:'Developer · 49 of 53 commits',
   pitch:'An HVAC company site whose quote form hands each lead to an AI system that texts the homeowner within seconds.',
   pts:['40 service-by-city SEO pages with structured data, and a Claude blog autopilot that runs as a GitHub Action.','Lead capture with ad-click tracking and TCPA consent, wired into Foreman.','Removed unsupported proof claims, and fixed accessibility, security and social-card issues.'],
