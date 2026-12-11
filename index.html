@@ -340,6 +340,9 @@ footer{padding:8px 0 44px;font-size:14px;color:var(--mute)}
 <footer><div class="wrap">Built from my own git history, December 2026. DAVID’s code is private, so internal work is described without client data. Pokémon is a trademark of Nintendo and The Pokémon Company; TCG Tracker isn’t affiliated with either.</div></footer>
 
 <script>
+// A refresh starts at the top: Chrome reads scrollRestoration before this runs, so it is set for every visit; a shared #p- link opened fresh still lands on its project.
+history.scrollRestoration = 'manual';
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') { if (location.hash) history.replaceState(null, '', location.pathname + location.search); scrollTo(0, 0); }
 {
 const P = [
  {id:'david-engine',cat:'product',lead:1,feat:1,file:'david-engine.md',name:'DAVID Engine',when:'Sep 30 – now',span:[['09-30','12-10']],who:'Lead developer',
