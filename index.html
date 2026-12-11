@@ -135,7 +135,6 @@ h2[data-px]{--h:clamp(24px,3.2vw,38px)}
 .case .pad{display:grid;grid-template-columns:minmax(0,18em) minmax(0,1fr);gap:16px 48px}
 .meta{display:flex;flex-direction:column;gap:7px}
 .meta h3{font-size:clamp(26px,2.8vw,34px);display:flex;align-items:center;gap:.4em}
-.when{font:14px/1.5 "Geist Mono",monospace}
 .who{font-size:15px;color:var(--mute)}
 .live{font-weight:600;font-size:15px;align-self:flex-start;padding:4px 0;text-decoration-thickness:2px;text-underline-offset:4px}
 .pitch{font-size:20px;line-height:1.45;max-width:62ch}
@@ -151,12 +150,11 @@ ul.pts li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;heig
 .ag svg{width:40px;height:40px}
 /* index */
 .row{background:repeating-linear-gradient(90deg,var(--soft) 0 4px,transparent 4px 8px) 0 0/100% 2px no-repeat}
-.row summary{list-style:none;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,10.5em) 28px;gap:4px 16px;align-items:center;min-height:54px;padding:8px 6px}
+.row summary{list-style:none;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 28px;gap:4px 16px;align-items:center;min-height:54px;padding:8px 6px}
 .row summary::-webkit-details-marker{display:none}
 .row summary:hover,.row[open] summary,.row:target summary{background:var(--tint)}
 .row .n{font-weight:600;display:flex;align-items:center;gap:10px}
 .row .k{display:inline-flex;align-items:center;gap:9px;color:var(--mute);font-size:15px}
-.row .w{color:var(--mute);font:14px "Geist Mono",monospace}
 .row .x{font:500 22px/1 "Geist Mono",monospace;text-align:right;transition:transform .2s}
 .row[open] .x{transform:rotate(45deg)}
 .row .more{padding:6px 6px 24px;display:grid;gap:10px}
@@ -190,7 +188,7 @@ footer{padding:8px 0 44px;font-size:14px;color:var(--mute)}
 @media(max-width:640px){
  .row summary{grid-template-columns:minmax(0,1fr) 28px}
  .row .n{grid-column:1}.row .x{grid-column:2;grid-row:1}
- .row .k,.row .w{grid-column:1/-1}
+ .row .k{grid-column:1/-1}
  .xp{grid-template-columns:minmax(0,1fr)}.xp .tag{justify-self:start}
 }
 @media(max-width:600px){
@@ -311,70 +309,70 @@ history.scrollRestoration = 'manual';
 if (performance.getEntriesByType('navigation')[0]?.type === 'reload') { if (location.hash) history.replaceState(null, '', location.pathname + location.search); scrollTo(0, 0); }
 {
 const P = [
- {id:'david-engine',cat:'product',lead:1,feat:1,file:'david-engine.md',name:'DAVID Engine',when:'Sep 30 – now',who:'Lead developer',
+ {id:'david-engine',cat:'product',lead:1,feat:1,file:'david-engine.md',name:'DAVID Engine',who:'Lead developer',
   hook:'DAVID’s AI revenue platform, rebuilt from an empty repo. 36 AI agents, live with real clients.',
   pitch:'DAVID’s AI revenue engine, rebuilt from an empty repo. One app holds the client workspace, the operator console and onboarding, and runs a team of AI agents for each client. Real accounts went live three days after the first commit.',
   pts:['36 AI agents at v1.0, from finding leads and outbound outreach to answering the phone and following up.','A shared follow-up engine: code picks who is due, Claude drafts, and code checks every number, link and promise before a human approves. Eight agents run on it.','Multi-tenant Supabase Postgres with row-level security, roles and invites, a model budget per workspace, Stripe billing, 18 scheduled jobs, and an MCP server so AI assistants can work inside a workspace.','15+ integrations, including ElevenLabs voice, Instantly, Unipile, Apollo, DataForSEO, Firecrawl, HubSpot, Slack, Google Calendar and SAM.gov.','4,700+ automated tests.','Before this I co-developed RevEngine v1 (113 of 274 commits), getting its agents working end to end with real providers before client demos, then led the reset that became DAVID Engine.'],
   tags:['Next.js','React','TypeScript','Tailwind','Supabase','Postgres','Vercel','Railway','Claude API','Gemini','ElevenLabs','MCP']},
- {id:'agent-lab',feat:1,file:'revenue-engine-agents.md',cat:'product',name:'Agent Lab',when:'Nov 2 – 11',who:'Sole developer',
+ {id:'agent-lab',feat:1,file:'revenue-engine-agents.md',cat:'product',name:'Agent Lab',who:'Sole developer',
   hook:'Where I build and score each agent before it ships. Six agents went from here into DAVID Engine.',
   pitch:'A local lab where I build and measure each agent before it ships, with simulated callers, labelled scoring and model-cost comparisons.',
   pts:['Six agents built here and ported into DAVID Engine.','In a 20-caller simulation, a receptionist that asks qualifying questions got all 20 verdicts right (vs 18) and needed no call-backs (vs 9).','Showed Claude Sonnet at low effort matching Opus for about 40–50% of the cost.'],
   tags:['TypeScript','Node.js','Claude API','DataForSEO','ElevenLabs']},
- {id:'vertical-backbone',feat:1,file:'vertical-backbone.md',cat:'product',name:'Vertical Backbone',when:'Sep 3 – 24',who:'Sole developer · 172 commits',
+ {id:'vertical-backbone',feat:1,file:'vertical-backbone.md',cat:'product',name:'Vertical Backbone',who:'Sole developer · 172 commits',
   hook:'A multi-tenant platform that answers, books and follows up every lead for local service businesses. 1,400+ tests.',
   pitch:'A multi-tenant platform for local service businesses: capture every lead, answer it with an AI agent, book it and follow up. A new industry is a config file, not new code. Built up to pilot.',
   pts:['TypeScript monorepo with tenant isolation, sealed secrets and idempotent webhooks.','1,065 unit and 339 integration tests at 91% line coverage. The full text → agent → booking → escalation loop ran live on Sep 15.','Five durable SMS follow-up sequences that respect quiet hours, consent and opt-outs.'],
   tags:['TypeScript','Next.js','Supabase','Postgres','Inngest','Claude API','Twilio','ElevenLabs','Vitest','Playwright','GitHub Actions','Railway']},
- {id:'foreman',feat:1,file:'hvac-os.md',cat:'product',name:'Foreman',when:'Jul 7 – Sep 9',who:'Sole developer · 260 commits',link:['https://www.useforeman.ai','useforeman.ai'],
+ {id:'foreman',feat:1,file:'hvac-os.md',cat:'product',name:'Foreman',who:'Sole developer · 260 commits',link:['https://www.useforeman.ai','useforeman.ai'],
   hook:'AI agents that recover revenue HVAC and plumbing contractors have already earned.',
   pitch:'Software for HVAC and plumbing contractors whose AI agents recover revenue the business has already earned: open estimates, renewals, unpaid invoices and new leads.',
   pts:['Six revenue agents, plus a two-way SMS agent that books, moves and cancels visits.','A household-level holdout experiment to measure real lift, with TCPA and CAN-SPAM rules built in.','709 unit tests and three end-to-end suites. Speed-to-lead texting ran live for an HVAC contractor from July 22.'],
   tags:['React','TypeScript','Node.js','Express','SQLite','Docker','Railway','Claude API','Twilio','ElevenLabs','Vitest','Playwright']},
 
- {id:'revops',feat:1,file:'attio-revops.md',cat:'tool',name:'RevOps Automation',when:'Apr 21 – Sep 23',who:'Sole developer · 563 commits',
+ {id:'revops',feat:1,file:'attio-revops.md',cat:'tool',name:'RevOps Automation',who:'Sole developer · 563 commits',
   hook:'One AI backend joining DAVID’s CRM, phones, call recordings, calendar and email.',
   pitch:'One backend that connected DAVID’s CRM, phones, call recorder, calendar and email, and automated the sales-ops loop with AI.',
   pts:['AI pre-demo audits and post-demo proposals. Every recorded meeting becomes a CRM note, a follow-up draft, tasks and a suggested deal stage.','A live meeting analyzer that posts to Slack, with 84.6% recall on must-catch moments in an evaluation on hand-labelled calls.','Its front end on calls: a Chrome extension that streams Google Meet captions to the backend for live deal coaching. I found and fixed a Manifest V3 service-worker bug that silently dropped data.','Sales and call dashboards, plus a Claude tool-use chatbot with about 15 tools. 116 unit tests.'],
   tags:['JavaScript','Node.js','Express','Railway','Claude API','Chrome extension','Attio','RingCentral','Firecrawl','Google APIs','Slack API','Playwright']},
- {id:'lead-engine',cat:'tool',name:'Lead engine',when:'May 18 – Jun 5',who:'Sole developer · 25 commits',
+ {id:'lead-engine',cat:'tool',name:'Lead engine',who:'Sole developer · 25 commits',
   pitch:'A multi-tenant engine that reads each inbound lead, replies in the business’s voice and logs it to the CRM.',
   pts:['Claude parse-and-respond pipeline with multi-turn memory and safe fallback replies.','Adapters for Gmail, RingCentral SMS, Slack and Attio, verified end to end in production.','New clients onboard through config, with a strict line between core and client code.'],
   tags:['JavaScript','Node.js','Express','Postgres','Claude API','Google APIs','Slack API','Attio','RingCentral','Railway']},
- {id:'setpoint',cat:'tool',name:'Setpoint HVAC directory',when:'Jun 24 – Jul 16',who:'Sole developer · 31 of 32 commits',link:['https://hvac-directory-eight.vercel.app','Live directory'],
+ {id:'setpoint',cat:'tool',name:'Setpoint HVAC directory',who:'Sole developer · 31 of 32 commits',link:['https://hvac-directory-eight.vercel.app','Live directory'],
   pitch:'A national directory of HVAC contractors built from real data, made to rank for “best HVAC in [city]” searches.',
   pts:['A pipeline from Google Places to Firecrawl to SQLite to Astro: about 2,700 pages across 250 cities.','Weekly bot-published state data studies, with tests that fail the build if a claim overreaches.','A page for contractors and a claim-your-listing badge.'],
   tags:['Python','SQLite','Astro','Firecrawl','Google APIs','Vercel','GitHub Actions']},
- {id:'gas',cat:'tool',name:'Gas Schematic Tool',when:'Jun 26 – 30',who:'Sole developer · 17 commits',
+ {id:'gas',cat:'tool',name:'Gas Schematic Tool',who:'Sole developer · 17 commits',
   pitch:'Turns a photo of a hand-drawn gas piping sketch into a clean schematic, with every pipe size checked against code.',
   pts:['Claude vision only reads the sketch; deterministic TypeScript draws the schematic and sizes each pipe.','Real IFGC 2021 sizing tables for natural gas and propane, checked in tests, so it never shows placeholder numbers.','An editable review screen, PDF export, a mobile layout and rate limits.'],
   tags:['TypeScript','Node.js','Claude API','Railway']},
- {id:'miner',cat:'tool',name:'Sales-call pain-point miner',when:'Jul 2 – 6',who:'Sole developer',
+ {id:'miner',cat:'tool',name:'Sales-call pain-point miner',who:'Sole developer',
   pitch:'Used Claude to read recorded sales calls and find which client problems were worth turning into products.',
   pts:['Tagged each pain point and grouped them into 22 themes.','A resumable extraction pipeline and a findings report for leadership.'],
   tags:['Python','Claude API','Attio']},
- {id:'stephanie',cat:'client',name:'AI voice and SMS receptionist',when:'Apr 14 – Jun 22',who:'Sole developer · 63 commits',
+ {id:'stephanie',cat:'client',name:'AI voice and SMS receptionist',who:'Sole developer · 63 commits',
   pitch:'An AI receptionist for a local fence contractor that answered calls and texts, qualified callers and booked estimates, then became a missed-call assistant.',
   pts:['Voice (ElevenLabs) and SMS (Claude tool use) agents sharing one set of booking and qualification logic.','Voicemail to transcript to Claude triage to a text for the owner, then follow-up texts, verified end to end in production on June 10.','Wrote the client-facing proposal for the pivot.'],
   tags:['Python','Flask','Postgres','Claude API','ElevenLabs','Twilio','Google APIs','Railway']},
- {id:'hvac-site',cat:'client',name:'HVAC company website',when:'Jun 10 – Aug 10',who:'Developer · 49 of 53 commits',
+ {id:'hvac-site',cat:'client',name:'HVAC company website',who:'Developer · 49 of 53 commits',
   pitch:'An HVAC company site whose quote form hands each lead to an AI system that texts the homeowner within seconds.',
   pts:['40 service-by-city SEO pages with structured data, and a Claude blog autopilot that runs as a GitHub Action.','Lead capture with ad-click tracking and TCPA consent, wired into Foreman.','Removed unsupported proof claims, and fixed accessibility, security and social-card issues.'],
   tags:['Next.js','React','TypeScript','Tailwind','Claude API','GitHub Actions','Vercel']},
- {id:'plumber-ads',cat:'client',name:'Plumber website for Google Ads',when:'Aug 5 – Nov 6',who:'Sole developer · 149 commits',
+ {id:'plumber-ads',cat:'client',name:'Plumber website for Google Ads',who:'Sole developer · 149 commits',
   pitch:'Moved a plumber off a slow WordPress site to a fast static site the next day, then rebuilt it to sell from Google Ads.',
   pts:['Google Ads landing pages, and a serverless lead pipeline that keeps the ad-click data with every lead.','GA4, Tag Manager, Meta and Nextdoor tracking, plus financing offers on the site.','Python QA scripts that check every page in headless Chrome.'],
   tags:['HTML/CSS','JavaScript','Python','Supabase','Vercel']},
- {id:'plumber-astro',cat:'client',name:'Plumbing company website',when:'Aug 22 – now',who:'Sole developer · 124 commits',
+ {id:'plumber-astro',cat:'client',name:'Plumbing company website',who:'Sole developer · 124 commits',
   pitch:'A distinctive, accessible Astro site for a plumbing company, where every claim traces back to the owner’s own words.',
   pts:['Three redesigns from client calls, and the cut-over of the live domain on Dec 1.','Live Google reviews through the Places API, plus Housecall Pro booking.','axe-core accessibility, contrast and claim-source audits, with Node and Playwright tests.'],
   tags:['Astro','TypeScript','Vercel','Google APIs','Supabase','Playwright']},
 
- {id:'tcg',cat:'side',name:'TCG Tracker',when:'Jul 21 – Aug 17',who:'Sole developer · 59 commits',
+ {id:'tcg',cat:'side',name:'TCG Tracker',who:'Sole developer · 59 commits',
   pitch:'A mobile web app for tracking a Pokémon card collection with daily market prices.',
   pts:['A 20,444-card catalog with punctuation-insensitive search, and prices layered from three sources, refreshed by a daily job.','Set-completion binders, quick-add on mobile and phone-photo upload by QR code.','Row-level-security isolation tests, Playwright mobile tests and nine migrations, including a materialized view.'],
   tags:['Next.js','React','TypeScript','Tailwind','Supabase','Postgres','Vercel','Vitest','Playwright']},
- {id:'travelr',cat:'side',name:'Travelr',when:'Aug 4 – Sep 18',who:'Sole developer · 20 commits',
+ {id:'travelr',cat:'side',name:'Travelr',who:'Sole developer · 20 commits',
   pitch:'An AI trip-cost estimator: a season-aware budget, category by category, plus a packing list for the trip.',
   pts:['Three parallel Claude calls with Zod-validated structured output, inside a 55-second serverless time limit.','Price anchors checked against the web, uncertain figures marked, and a quality gate on the AI’s output.','About 119 unit and Playwright tests running in GitHub Actions.'],
   tags:['Next.js','React','TypeScript','Tailwind','Claude API','Vitest','Playwright','GitHub Actions']},
@@ -424,10 +422,10 @@ const feat = P.filter(p => p.feat);
 $('start').innerHTML = feat.map((p, i) => `<li><a class="c-${p.cat}" href="#p-${p.id}" data-id="${p.id}"><b data-px aria-hidden="true">0${i + 1}</b><span><span class="nm">${icon(p)}${esc(p.name)}</span><span class="hk">${esc(p.hook)}</span></span><span class="rl">${esc(p.who)}</span><span class="x" aria-hidden="true">↓</span></a></li>`).join('');
 $('cases').innerHTML = feat.map(p => `<article class="pnl case" id="p-${p.id}" data-id="${p.id}" data-cat="${p.cat}">
  <div class="ph"><span>projects/${p.file}</span><span>${esc(KIND[p.cat])}</span></div>
- <div class="pad"><div class="meta"><h3>${icon(p)}${esc(p.name)}</h3><p class="when">${esc(p.when)}</p><p class="who">${esc(p.who)}</p>${linkHtml(p)}${tagsHtml(p)}</div>
+ <div class="pad"><div class="meta"><h3>${icon(p)}${esc(p.name)}</h3><p class="who">${esc(p.who)}</p>${linkHtml(p)}${tagsHtml(p)}</div>
  <div><p class="pitch">${esc(p.pitch)}</p>${ptsHtml(p)}</div></div>${p.lead ? agentsHtml() : ''}</article>`).join('');
 const rest = P.filter(p => !p.feat);
-$('rows').innerHTML = rest.map(p => `<details class="row" id="p-${p.id}" data-id="${p.id}"><summary><span class="n">${icon(p)}${esc(p.name)}</span><span class="k"><i class="sw c-${p.cat}"></i>${esc(CAT[p.cat])}</span><span class="w">${esc(p.when)}</span><span class="x" aria-hidden="true">+</span></summary>
+$('rows').innerHTML = rest.map(p => `<details class="row" id="p-${p.id}" data-id="${p.id}"><summary><span class="n">${icon(p)}${esc(p.name)}</span><span class="k"><i class="sw c-${p.cat}"></i>${esc(CAT[p.cat])}</span><span class="x" aria-hidden="true">+</span></summary>
  <div class="more"><p class="who">${esc(p.who)}</p><p class="pitch">${esc(p.pitch)}</p>${ptsHtml(p)}${tagsHtml(p)}${linkHtml(p)}</div></details>`).join('') + '<p class="none" id="none" hidden></p>';
 $('icount').textContent = `${rest.length} files`;
 /* dock: featured five first, then the rest; the label names whichever icon is hovered or focused */
