@@ -15,7 +15,7 @@
    COLOUR and TYPE: near-black ground with eight pixel colours (pink, orange, yellow, lime, teal, cyan, blue, violet); bitmap headings, Geist for reading, Geist Mono for labels.
    LAYOUT: open sections on a 1120px axis, split by pixel stitch rules; no cards.
    Not the friend's site: no blurred pixel field, no white card, no pixel webfont, no colour bar under the name. */
-html{cursor:crosshair}
+*{cursor:crosshair}
 :root,:root[data-theme]{color-scheme:dark;--paper:#0f0d16;--tint:#1f1b2c;--ink:#f3effa;--mute:#aaa4bd;--soft:#3b3550;
  --pink:#ff4fa3;--orange:#ff8a3d;--yellow:#ffd23f;--lime:#9be35a;--teal:#2fd6c3;--cyan:#4cc9ff;--blue:#5b7cff;--violet:#a68bff;
  --product:var(--pink);--tool:var(--violet);--client:var(--teal);--side:var(--orange);--lab:210px;
@@ -131,7 +131,7 @@ h2[data-px]{--h:clamp(24px,3.2vw,38px)}
 /* filter */
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px}
 .filters .lbl{font:14px "Geist Mono",monospace;color:var(--mute);margin-right:6px}
-.chip{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:0;background:var(--tint);color:var(--ink);cursor:pointer}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:0;background:var(--tint);color:var(--ink)}
 .chip:hover{background:var(--soft)}
 .chip[aria-pressed=true]{background:var(--tool);color:var(--paper);font-weight:600}
 .status{font-size:15px;color:var(--mute);margin-top:14px;min-height:24px}
@@ -156,7 +156,7 @@ ul.pts li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;heig
 .ag svg{width:40px;height:40px}
 /* index */
 .row{background:repeating-linear-gradient(90deg,var(--soft) 0 4px,transparent 4px 8px) 0 0/100% 2px no-repeat}
-.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,10.5em) 28px;gap:4px 16px;align-items:center;min-height:54px;padding:8px 6px}
+.row summary{list-style:none;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,10.5em) 28px;gap:4px 16px;align-items:center;min-height:54px;padding:8px 6px}
 .row summary::-webkit-details-marker{display:none}
 .row summary:hover,.row[open] summary,.row:target summary{background:var(--tint)}
 .row .n{font-weight:600;display:flex;align-items:center;gap:10px}

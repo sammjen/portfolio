@@ -26,8 +26,9 @@ const { chromium } = require('playwright');
     const hiddenCases = await p.evaluate(() => document.querySelectorAll('.case[hidden]').length);
     await p.click('.start a[data-id="foreman"]'); await p.waitForTimeout(300);
     const start = await p.evaluate(h => ({ items: document.querySelectorAll('.start li').length, hiddenBefore: h, shown: !document.getElementById('p-foreman').hidden, hash: location.hash }), hiddenCases);
-    const cursor = await p.evaluate(() => getComputedStyle(document.body).cursor);
-    if (cursor !== 'crosshair') errs.push('cursor is ' + cursor);
+    // crosshair everywhere, links and buttons included
+    const cursors = await p.evaluate(() => [...new Set(['body','a','.chip','.row summary'].map(q => getComputedStyle(document.querySelector(q)).cursor))]);
+    if (cursors.join() !== 'crosshair') errs.push('cursors: ' + cursors.join());
     console.log(n, JSON.stringify({ r, f, after, start, dock, errs }));
     const ok = r.overflow <= 0 && !errs.length && after.open && start.shown && start.hiddenBefore > 0 && dock.load.shown === 0 && dock.scrolled.shown === dock.scrolled.total;
     if (!ok) { console.log(n, 'FAILED'); process.exitCode = 1; }
