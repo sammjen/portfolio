@@ -148,10 +148,6 @@ ul.pts li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;heig
 .agents h4[data-px]{--h:24px}
 .ag{display:grid;grid-template-columns:repeat(12,auto);justify-content:space-between;gap:14px 8px;margin-top:18px}
 .ag svg{width:40px;height:40px}
-/* now and then one agent crouches, flies off and drops back into its slot (JS adds .fly then .back) */
-.ag svg.fly{position:relative;z-index:2;animation:fly 1.6s steps(16,end) forwards}
-.ag svg.back{animation:drop .6s steps(8,end) both}
-@keyframes fly{12%{transform:translateY(4px) scaleY(.8)}40%{transform:translate(calc(var(--dx)*.3),-70px) rotate(calc(var(--r)*-1))}100%{transform:translate(var(--dx),-300px) rotate(var(--r));opacity:0}}
 /* index */
 .row{background:repeating-linear-gradient(90deg,var(--soft) 0 4px,transparent 4px 8px) 0 0/100% 2px no-repeat}
 .row summary{list-style:none;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 28px;gap:4px 16px;align-items:center;min-height:54px;padding:8px 6px}
@@ -446,26 +442,6 @@ new IntersectionObserver(([e], o) => {
  dock.parentNode.style.setProperty('--wait', Math.max(0, 1200 - performance.now()) + 'ms');
  dock.parentNode.classList.add('go');
 }, { threshold: .9, rootMargin: '0px 0px -10% 0px' }).observe(dock);
-/* every 6-12s, while the agent grid is on screen, one agent flies away and comes back; off for reduced motion */
-const ag = document.querySelector('.ag');
-if (ag && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
- let agSeen = false;
- new IntersectionObserver(([e]) => agSeen = e.isIntersecting).observe(ag);
- const fly = () => {
-  if (agSeen && !document.hidden) {
-   const s = ag.children[Math.random() * ag.children.length | 0], b = s.getBoundingClientRect();
-   const dx = (b.left + b.width / 2 < innerWidth / 2 ? 1 : -1) * (30 + Math.random() * 60); // drift toward the middle so it never widens the page
-   s.style.setProperty('--dx', dx + 'px'); s.style.setProperty('--r', dx / 3 + 'deg');
-   s.classList.add('fly');
-   s.addEventListener('animationend', () => setTimeout(() => {
-    s.classList.replace('fly', 'back');
-    s.addEventListener('animationend', () => s.classList.remove('back'), { once: true });
-   }, 1800), { once: true });
-  }
-  setTimeout(fly, 6000 + Math.random() * 6000);
- };
- setTimeout(fly, 2500);
-}
 
 /* skill filter */
 const count = {};
