@@ -3,7 +3,8 @@
   "private": true,
   "description": "Sam Jenson's portfolio: one static page, no build step.",
   "scripts": {
-    "check": "node check.cjs"
+    "check": "node check.cjs",
+    "og": "node og.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"
