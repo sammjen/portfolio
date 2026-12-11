@@ -24,4 +24,4 @@ npm run check
 
 ## Hosting
 
-Not deployed yet. Vercel (import this repo, no settings needed) or GitHub Pages both work, and either can point at a custom domain.
+Live at https://www.samjenson.dev (Vercel; every push to main deploys).
