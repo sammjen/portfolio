@@ -434,7 +434,7 @@ $('icount').textContent = `${rest.length} files`;
 const dock = $('dock'), dl = $('dockl'), dlIdle = `${P.length} highlighted projects, start with the first five`;
 dock.innerHTML = [...feat, ...rest].map((p, i) => `<a href="#p-${p.id}" data-id="${p.id}" aria-label="${esc(p.name)}" style="--i:${i}">${icon(p)}</a>`).join('');
 dl.textContent = dlIdle;
-const dockName = e => { const a = e.target.closest('a'); const p = a && P.find(q => q.id === a.dataset.id); dl.textContent = p ? `${p.name} · ${p.when}` : dlIdle; };
+const dockName = e => { const a = e.target.closest('a'); const p = a && P.find(q => q.id === a.dataset.id); dl.textContent = p ? p.name : dlIdle; };
 dock.addEventListener('mouseover', dockName); dock.addEventListener('focusin', dockName);
 dock.addEventListener('mouseleave', () => dl.textContent = dlIdle); dock.addEventListener('focusout', () => dl.textContent = dlIdle);
 /* drop the icons the first time the dock is in view, but never before the name has formed (~1.2s) */
