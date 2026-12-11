@@ -13,7 +13,7 @@ npm install
 npm run check
 ```
 
-`check.cjs` renders the page at desktop and phone widths with Playwright. It checks for script errors and sideways overflow, and tests the skill filter, the timeline links, the Start here links and the project icons that drop in on scroll. Screenshots go to the system temp folder. It exits with an error if any check fails.
+`check.cjs` renders the page at desktop and phone widths with Playwright. It checks for script errors and sideways overflow, and tests the skill filter, the project icon links, the Start here links and the project icons that drop in on scroll. Screenshots go to the system temp folder. It exits with an error if any check fails.
 
 ## Editing
 
